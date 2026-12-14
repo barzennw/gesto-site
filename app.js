@@ -270,16 +270,17 @@ const GROUPS = [
   { name: "Mouse", color: "#7445f0", icon: '<rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     items: ["Side buttons: back and forward", "Smooth scrolling", "Reverse mouse scroll", "Control + scroll to zoom", "Right-click + scroll: switch tabs", "Right-click + drag: back and forward", "Middle-click autoscroll"] },
   { name: "iPhone", color: "#f2541b", icon: '<rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    items: ["Swipe from edge: back and forward", "Hold a link to preview", "Double-click menu bar: top", "Hold a file to Quick Look", "Pull down middle: all windows", "Pull down right: Control Center", "Pull down left: notifications", "Swipe up from bottom: desktop"] },
+    items: ["Swipe from edge: back and forward", "Hold a link to preview", "Double-click menu bar: top", "Hold a file to Quick Look", "Pull down menu bar middle: all windows", "Pull down menu bar right: Control Center", "Pull down menu bar left: notifications", "Swipe up from bottom: desktop"] },
   { name: "Windows", color: "#0fa58f", icon: '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v16" stroke="currentColor" stroke-width="2"/>',
     items: ["Scroll menu bar: volume", "Shake a window: hide others", "Drag to side: half screen", "Drag to top: full screen", "Drag to corner: quarter", "Middle-click title bar: minimize"] },
   { name: "Dock", color: "#e0457b", icon: '<rect x="3" y="14" width="18" height="6" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/><rect x="10.5" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/><rect x="15" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/>',
-    items: ["Click icon: hide app", "Middle-click icon: quit", "Scroll on icon: switch windows", "Scroll on Dock: switch desktops"] },
+    items: ["Click Dock icon: hide app", "Middle-click Dock icon: quit", "Scroll on Dock icon: switch windows", "Scroll on Dock: switch desktops"] },
 ];
 function setupGroups() {
   const el = $("[data-groups]");
   if (!el) return;
-  el.innerHTML = GROUPS.map((g) => `<div class="group"><div class="group-head"><span class="sq" style="background:${g.color}"><svg viewBox="0 0 24 24">${g.icon}</svg></span><b>${g.name}</b><em>${g.items.length}</em></div><ul>${g.items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("");
+  // One plain list of all gestures, no group titles.
+  el.innerHTML = `<div class="group all"><ul>${GROUPS.flatMap((g) => g.items).map((t) => `<li>${t}</li>`).join("")}</ul></div>`;
 }
 
 /* ======================= The page itself can be swiped back ======================= */

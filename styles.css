@@ -382,3 +382,11 @@ button { font: inherit; color: inherit; }
 .in-help summary::after { content: "+"; color: var(--ink-3); font-weight: 400; font-size: 22px; line-height: 1; }
 .in-help details[open] summary::after { content: "–"; }
 .in-help p { color: var(--ink-2); margin-top: 10px; line-height: 1.6; }
+
+/* All gestures: one list, no group titles */
+.groups:has(.group.all) { display: block; }
+.group.all { padding: 14px 28px; }
+.group.all ul { columns: 3; column-gap: 40px; }
+.group.all li { break-inside: avoid; border-top: 0; border-bottom: 1px solid #eeecf4; padding: 13px 0; font-size: 15px; }
+@media (max-width: 1000px) { .group.all ul { columns: 2; } }
+@media (max-width: 560px) { .group.all ul { columns: 1; } .group.all { padding: 8px 20px; } }
