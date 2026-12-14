@@ -3,7 +3,13 @@
 // ---- Edit these before launch --------------------------------------------
 const CONFIG = {
   price: "$6.99",
-  buyUrl: "",        // your checkout link (for example a Polar link). Empty = "opens at launch" note.
+  // Kelviq static checkout link: Kelviq dashboard → Product catalog → Products → your product →
+  // Set up checkout → Link → Copy checkout link. Looks like https://www.kelviq.com/buy/<product-id>/
+  // While testing, use the sandbox link (https://www.kelviq.com/sandbox/buy/<product-id>/).
+  // Empty = the Buy buttons say checkout opens at launch.
+  checkoutUrl: "https://www.kelviq.com/buy/75a55287-871c-40ce-9516-1014d026a41b/?enabled=gesto&plan_identifier=gesto&charge_period=ONE_TIME",
+  // The Mac download. build.sh copies the newest dist/Gesto.dmg next to index.html.
+  downloadUrl: "Gesto.dmg",
   supportEmail: "",  // shown under the FAQ when set
 };
 // ---------------------------------------------------------------------------
@@ -317,6 +323,32 @@ function setupPageEdge() {
   });
 }
 
+/* ======================= Checkout (Kelviq) ======================= */
+function setupCheckout() {
+  const note = $("[data-buy-note]"), noteText = note.textContent;
+  const say = (msg) => { note.textContent = msg; };
+  const toPricing = () => $("#buy").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  $$("[data-buy]").forEach((btn) => btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (!CONFIG.checkoutUrl) { toPricing(); say("Checkout opens at launch. Check back soon."); return; }
+    // No script (blocked or offline)? Fall back to Kelviq's hosted checkout page.
+    if (!window.Kelviq) { location.href = CONFIG.checkoutUrl; return; }
+    Kelviq.open({
+      url: CONFIG.checkoutUrl,
+      theme: "light",
+      size: "md",
+      title: "Buy Gesto",
+      onSuccess: (order) => {
+        toPricing();
+        say(`Thank you${order && order.email ? ", " + order.email : ""}! Your receipt and download are on their way to your email.`);
+        $(".buy").classList.add("paid");
+      },
+      onError: () => say("Checkout couldn't load. Please try again in a moment."),
+      onClose: () => { if (!$(".buy").classList.contains("paid")) say(noteText); },
+    });
+  }));
+}
+
 /* ======================= Basics ======================= */
 function setupBasics() {
   const [whole, cents = "00"] = CONFIG.price.replace(/[^0-9.]/g, "").split(".");
@@ -324,9 +356,8 @@ function setupBasics() {
   $$("[data-price-whole]").forEach((el) => (el.textContent = whole));
   $$("[data-price-cents]").forEach((el) => (el.textContent = "." + cents));
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
-  const buy = $("[data-buy]");
-  if (CONFIG.buyUrl) buy.href = CONFIG.buyUrl;
-  else buy.addEventListener("click", (e) => { e.preventDefault(); $("[data-buy-note]").textContent = "Checkout opens at launch. Check back soon."; });
+  setupCheckout();
+  $$("[data-download]").forEach((a) => (a.href = CONFIG.downloadUrl));
   if (CONFIG.supportEmail) { $("[data-contact]").hidden = false; $("[data-contact-link]").href = "mailto:" + CONFIG.supportEmail; }
   const nav = $(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 4);

@@ -292,3 +292,13 @@ button { font: inherit; color: inherit; }
 .pv-card.doc .pv-img { background: repeating-linear-gradient(180deg, #fff 0 2cqw, #eef0f5 2cqw 2.4cqw); }
 .pv-card.doc .pv-img svg { display: none; }
 .pv { text-align: left; }
+/* download → buy → paste key */
+.btn svg { flex: none; }
+.steps { list-style: none; padding: 0; margin: 28px auto 0; max-width: 900px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+.steps li { position: relative; padding: 22px 22px 20px; border-radius: 22px; background: var(--tint); }
+.steps span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px; }
+.steps b { display: block; margin-top: 12px; font-size: 17px; }
+.steps p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.steps a { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 600; font-size: 15px; }
+.steps a svg { width: 16px; height: 16px; }

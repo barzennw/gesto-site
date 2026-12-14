@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@kelviq/js-checkout@1/dist/kelviq.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
         <a href="#buy">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-ink btn-sm" href="#buy">Buy <span data-price>$6.99</span></a>
+      <a class="btn btn-ink btn-sm" href="Gesto.dmg" data-download download>Download</a>
     </div>
   </header>
 
@@ -44,10 +45,10 @@
         <h1>Mac gestures,<br><span class="blue">now on your mouse.</span></h1>
         <p class="lede">Gesto adds 25 gestures from iPhone and Windows to any mouse. Swipe back, snap windows, peek at links, and more.</p>
         <div class="cta">
-          <a class="btn btn-blue" href="#buy">Buy for <span data-price>$6.99</span></a>
-          <a class="btn btn-soft" href="#features">See how it works</a>
+          <a class="btn btn-blue" href="Gesto.dmg" data-download download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a>
+          <a class="btn btn-soft" href="#buy" data-buy>Buy for <span data-price>$6.99</span></a>
         </div>
-        <p class="meta">One-time purchase · macOS 26 or later</p>
+        <p class="meta">Free download · Activate with your license key · macOS 26 or later</p>
       </div>
 
       <div class="wrap stage">
@@ -167,9 +168,14 @@
           <h2>Pay once.<br>Keep every gesture.</h2>
           <div class="price"><span class="cur">$</span><span data-price-whole>6</span><span class="cents" data-price-cents>.99</span></div>
           <p class="once">One time · No subscription</p>
-          <a class="btn btn-white btn-big" href="#" data-buy>Buy Gesto</a>
+          <a class="btn btn-white btn-big" href="#buy" data-buy>Buy Gesto</a>
           <p class="buy-note" data-buy-note>All 25 gestures · macOS 26 or later · Apple silicon</p>
         </div>
+        <ol class="steps">
+          <li><span>1</span><b>Download</b><p>Get Gesto for free and drag it to Applications.</p><a href="Gesto.dmg" data-download download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Gesto</a></li>
+          <li><span>2</span><b>Buy a license</b><p>Pay once. Your license key arrives by email in seconds.</p></li>
+          <li><span>3</span><b>Paste your key</b><p>Open Gesto, paste the key, and every gesture turns on.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -182,6 +188,8 @@
           <details><summary>Will my normal clicks still work?</summary><p>Yes. Gestures only start at the very edge of the screen, or when you hold. A quick click is still a click, and a drag is still a drag.</p></details>
           <details><summary>Does it change my trackpad?</summary><p>No. Smooth and reverse scrolling only apply to the mouse wheel. Your trackpad works exactly as before.</p></details>
           <details><summary>Which mice work?</summary><p>Any mouse. Side buttons work if yours has them, and middle-click gestures need a wheel you can click.</p></details>
+          <details><summary>How do I activate Gesto?</summary><p>Open Gesto after you buy. Paste the license key from your purchase email into the window that appears, or choose Enter License from the Gesto menu bar icon. Gestures turn on right away.</p></details>
+          <details><summary>Can I use my license on a new Mac?</summary><p>Yes. On the old Mac, choose Deactivate License on This Mac from the Gesto menu, then enter the same key on the new one.</p></details>
           <details><summary>Can I turn gestures off?</summary><p>Every gesture has its own switch in the menu bar, and Pause All turns everything off at once.</p></details>
           <details><summary>Which Macs are supported?</summary><p>Macs with Apple silicon running macOS 26 or later.</p></details>
         </div>
