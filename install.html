@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Install Gesto</title>
+  <meta name="description" content="Download Gesto, drag it to Applications, turn on one switch and paste your license key. About a minute.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@kelviq/js-checkout@1/dist/kelviq.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="install">
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./" aria-label="Gesto home"><img src="favicon.svg" alt="" width="30" height="30"><span>Gesto</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./#features">Features</a>
+        <a href="./#all">All gestures</a>
+        <a href="./#buy">Pricing</a>
+        <a href="install.html" aria-current="page">Install</a>
+      </nav>
+      <a class="btn btn-ink btn-sm" href="#key" data-buy>Buy <span data-price>$6.99</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="in-hero wrap">
+      <img src="favicon.svg" alt="" width="72" height="72">
+      <h1>Install Gesto</h1>
+      <p class="lede">Download, paste your key, flip one switch. About a minute.</p>
+      <a class="btn btn-blue" href="Gesto.dmg" data-download download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Gesto</a>
+      <p class="meta">Gesto.dmg · v1.0 · macOS 26 or later · Apple silicon</p>
+    </section>
+
+    <ol class="in-steps wrap">
+      <li>
+        <div class="in-art">
+          <div class="m-file"><div class="m-dmg"><img src="favicon.svg" alt=""><i></i></div><span>Gesto.dmg</span></div>
+        </div>
+        <div class="in-text"><span class="n">1</span><h2>Open the download</h2><p>Find <b>Gesto.dmg</b> in your Downloads folder and double-click it.</p></div>
+      </li>
+      <li>
+        <div class="in-art">
+          <div class="m-win">
+            <div class="m-bar"><i></i><i></i><i></i><span>Gesto</span></div>
+            <div class="m-drag">
+              <div class="m-app"><img src="favicon.svg" alt=""><span>Gesto</span></div>
+              <svg viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10h52m-7-6 7 6-7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/></svg>
+              <div class="m-app"><div class="m-folder"></div><span>Applications</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="in-text"><span class="n">2</span><h2>Drag to Applications</h2><p>Drop the Gesto icon on the Applications folder.</p></div>
+      </li>
+      <li class="in-key" id="key">
+        <div class="in-art">
+          <div class="m-act">
+            <img src="favicon.svg" alt="">
+            <b>Activate Gesto</b>
+            <div class="m-field">LIC-A8D5F89E-B46B-472C-9BED-…</div>
+            <div class="m-btns"><span>Buy Gesto…</span><span class="go">Activate</span></div>
+          </div>
+        </div>
+        <div class="in-text"><span class="n">3</span><h2>Open Gesto and paste your key</h2>
+          <p>Your key is in the email you got after checkout. Open Gesto from Applications. The <b>Activate Gesto</b> window appears: paste your key and click <b>Activate</b>.</p>
+          <div class="in-buy">
+            <a class="btn btn-blue" href="#key" data-buy>Buy a license · <span data-price>$6.99</span></a>
+            <span>One time. Works on up to 3 Macs.</span>
+          </div>
+          <p class="in-msg" data-buy-note hidden></p>
+        </div>
+      </li>
+      <li>
+        <div class="in-art">
+          <div class="m-set">
+            <div class="m-set-h">Accessibility</div>
+            <div class="m-row"><img src="favicon.svg" alt=""><span>Gesto</span><i class="m-switch"></i></div>
+            <div class="m-row dim"><span class="m-blank"></span><span>Other app</span><i class="m-switch off"></i></div>
+          </div>
+        </div>
+        <div class="in-text"><span class="n">4</span><h2>Turn on one switch</h2><p>Right after you activate, macOS asks if Gesto may use Accessibility. Click <b>Open System Settings</b> and turn on <b>Gesto</b>. It needs this to see your mouse gestures. Nothing is recorded or sent.</p></div>
+      </li>
+      <li>
+        <div class="in-art">
+          <div class="m-menubar">
+            <span class="m-apple"></span><b>Finder</b><span>File</span><span>Edit</span>
+            <span class="m-right"><svg class="m-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.4 16a1.5 1.5 0 0 1 2.3-1.9L8 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mon 9:41</span></span>
+          </div>
+          <div class="m-pop">Gesto lives here, in your menu bar.</div>
+        </div>
+        <div class="in-text"><span class="n">5</span><h2>You're done</h2><p>Every gesture is on. Gesto lives in your menu bar: click the hand icon to turn single gestures on or off.</p></div>
+      </li>
+    </ol>
+
+    <section class="in-help wrap">
+      <details><summary>macOS says Gesto can't be opened</summary><p>Click <b>Done</b>. Open <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to Gesto. You only do this once.</p></details>
+      <details><summary>I can't find my license key</summary><p>Search your email for <b>Kelviq</b>, the store that sells Gesto. The key starts with <b>LIC-</b>. Check your spam folder too.</p></details>
+      <details><summary>The gestures don't work</summary><p>Open <b>System Settings → Privacy &amp; Security → Accessibility</b> and make sure <b>Gesto</b> is on. If it already is, turn it off and on again.</p></details>
+      <details><summary>Moving to a new Mac</summary><p>On the old Mac, click the Gesto menu bar icon and choose <b>Deactivate License on This Mac</b>. Then paste the same key on the new Mac.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="24" height="24"><span>Gesto</span></a>
+      <nav aria-label="Footer"><a href="./#features">Features</a><a href="./#all">All gestures</a><a href="./#buy">Pricing</a><a href="install.html">Install</a></nav>
+      <span class="copy">© <span data-year>2026</span> Gesto</span>
+    </div>
+  </footer>
+</body>
+</html>

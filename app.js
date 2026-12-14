@@ -325,9 +325,11 @@ function setupPageEdge() {
 
 /* ======================= Checkout (Kelviq) ======================= */
 function setupCheckout() {
+  // Works on the home page (#buy) and the install page (#key).
+  const box = $("#buy") || $("#key");
   const note = $("[data-buy-note]"), noteText = note.textContent;
-  const say = (msg) => { note.textContent = msg; };
-  const toPricing = () => $("#buy").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  const say = (msg) => { note.textContent = msg; note.hidden = !msg; };
+  const toPricing = () => box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
   $$("[data-buy]").forEach((btn) => btn.addEventListener("click", (e) => {
     e.preventDefault();
     if (!CONFIG.checkoutUrl) { toPricing(); say("Checkout opens at launch. Check back soon."); return; }
@@ -340,11 +342,11 @@ function setupCheckout() {
       title: "Buy Gesto",
       onSuccess: (order) => {
         toPricing();
-        say(`Thank you${order && order.email ? ", " + order.email : ""}! Your receipt and download are on their way to your email.`);
-        $(".buy").classList.add("paid");
+        say(`Thank you${order && order.email ? ", " + order.email : ""}! Your license key is on its way to your email. Paste it into Gesto to turn every gesture on.`);
+        box.classList.add("paid");
       },
       onError: () => say("Checkout couldn't load. Please try again in a moment."),
-      onClose: () => { if (!$(".buy").classList.contains("paid")) say(noteText); },
+      onClose: () => { if (!box.classList.contains("paid")) say(noteText); },
     });
   }));
 }
@@ -359,6 +361,8 @@ function setupBasics() {
   setupCheckout();
   $$("[data-download]").forEach((a) => (a.href = CONFIG.downloadUrl));
   if (CONFIG.supportEmail) { $("[data-contact]").hidden = false; $("[data-contact-link]").href = "mailto:" + CONFIG.supportEmail; }
+  // The app's "Buy Gesto…" opens install.html?buy: open checkout right away.
+  if (new URLSearchParams(location.search).has("buy")) setTimeout(() => $("[data-buy]").click(), 600);
   const nav = $(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 4);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -366,8 +370,12 @@ function setupBasics() {
   $$(".card, .group, .promises > div").forEach((el) => io.observe(el));
 }
 
-setupGroups();
-setupBasics();
-setupHero();
-setupCards();
-setupPageEdge();
+if (document.body.classList.contains("install")) {
+  setupBasics();          // the install page: prices, download link, checkout
+} else {
+  setupGroups();
+  setupBasics();
+  setupHero();
+  setupCards();
+  setupPageEdge();
+}
