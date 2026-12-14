@@ -421,6 +421,13 @@ function setupBasics() {
   // The app's "Buy Gesto…" opens install.html?buy: open checkout right away.
   if (new URLSearchParams(location.search).has("buy")) setTimeout(() => $("[data-buy]").click(), 600);
   const nav = $(".nav");
+  // Phone menu: the button opens the links; a tap on a link, outside, or Esc closes it.
+  const menu = $("[data-menu]");
+  const openMenu = (on) => { nav.classList.toggle("open", on); menu.setAttribute("aria-expanded", on); };
+  menu.addEventListener("click", (e) => { e.stopPropagation(); openMenu(!nav.classList.contains("open")); });
+  $$(".nav-links a").forEach((a) => a.addEventListener("click", () => openMenu(false)));
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) openMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") openMenu(false); });
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 4);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });

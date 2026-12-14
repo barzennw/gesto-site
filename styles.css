@@ -60,7 +60,19 @@ button { font: inherit; color: inherit; }
 .nav-links a { color: var(--ink-2); font-size: 15px; font-weight: 500; }
 .nav-links a:hover { color: var(--ink); }
 .nav .btn { margin-left: 12px; }
-@media (max-width: 760px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  .nav .btn { margin-left: auto; }
+  .menu-btn { display: grid; place-content: center; gap: 5px; width: 40px; height: 40px; margin-left: 4px; border: 0; border-radius: 11px; background: transparent; cursor: pointer; }
+  .menu-btn:hover { background: var(--blue-l); }
+  .menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s var(--ease); }
+  .nav.open .menu-btn span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .nav.open .menu-btn span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .nav-links { position: absolute; top: 100%; left: 12px; right: 12px; margin: 0; flex-direction: column; gap: 2px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(20,18,28,.06), 0 24px 48px -20px rgba(40,25,100,.35); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .2s ease, transform .3s var(--ease); }
+  .nav.open .nav-links { opacity: 1; transform: none; pointer-events: auto; }
+  .nav-links a { padding: 13px 14px; border-radius: 12px; font-size: 16px; color: var(--ink); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--tint); }
+}
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(56px, 8vw, 104px) 0 0; text-align: center; overflow: hidden; }
