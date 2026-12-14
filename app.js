@@ -1,0 +1,342 @@
+/* Gesto website: small looping gesture demos, the list of all 25, and the page-edge swipe. No libraries. */
+
+// ---- Edit these before launch --------------------------------------------
+const CONFIG = {
+  price: "$6.99",
+  buyUrl: "",        // your checkout link (for example a Polar link). Empty = "opens at launch" note.
+  supportEmail: "",  // shown under the FAQ when set
+};
+// ---------------------------------------------------------------------------
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const coarse = matchMedia("(pointer: coarse)").matches;
+
+/* A small landscape in SVG, for the pretend web page. */
+let artId = 0;
+function art(p) {
+  const id = "a" + ++artId;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/><circle cx="${p[5]}" cy="105" r="34" fill="${p[2]}" opacity=".9"/><path d="M0 200 C 70 150 130 170 200 150 S 330 120 400 160 V300 H0Z" fill="${p[3]}" opacity=".75"/><path d="M0 240 C 90 200 170 230 250 205 S 360 190 400 215 V300 H0Z" fill="${p[4]}"/></svg>`;
+}
+const LAKE = ["#ffb38a", "#ffe6c7", "#fff1d6", "#6e86d6", "#34479e", 200];
+const RIDGE = ["#bfe6c9", "#f3f7e9", "#fff3c4", "#5aa86b", "#2f7a47", 120];
+
+/* ======================= The demo scene ======================= */
+const SCENE_HTML = () => `
+<div class="pv-world" data-pv-world>
+  <div class="pv-wall"></div>
+  <div class="pv-file" data-pv-file><i></i><span>Trip.pdf</span></div>
+  <div class="pv-win pv-win2" data-pv-win2><div class="pv-bar"><span class="lights"><i></i><i></i><i></i></span></div><div class="pv-body"><b>Groceries</b><i></i><i></i><i></i><i></i></div></div>
+  <div class="pv-win" data-pv-win>
+    <div class="pv-bar"><span class="lights"><i></i><i></i><i></i></span><span class="pv-tabs" data-pv-tabs><b></b><b></b><b></b></span></div>
+    <div class="pv-view"><div class="pv-c" data-pv-c>
+      <div class="pv-site"><b>Field Notes</b><span>Trails&nbsp;&nbsp;Cities&nbsp;&nbsp;About</span></div>
+      <div class="pv-post a1"><div><em style="color:#c2410c">Mornings</em><h5>Mirror Lake at first light</h5><p>Get there before seven. The water is perfectly still, and for twenty minutes it's all yours. Start at the <u class="pv-link">Old Ridge Loop</u> car park and grab something warm on the way.</p><p>The path is flat and shady all day. Halfway round there's a jetty, the best spot to watch the mist lift.</p></div><div class="pv-img">${art(LAKE)}</div></div>
+      <div class="pv-post a2"><div><em style="color:#15803d">Trails</em><h5>The Old Ridge Loop, taken slowly</h5><p>It starts behind the library, climbs for an hour through pines, and ends at a bench with the whole valley below.</p><p>Bring water and take your time. The best part is the last ten minutes, when the trees open up.</p></div><div class="pv-img">${art(RIDGE)}</div></div>
+    </div></div>
+  </div>
+</div>
+<div class="pv-mb"><span></span><span></span><span></span><span class="mb-fill"></span><span></span></div>
+<div class="pv-ghost" data-pv-ghost></div>
+<div class="pv-panel" data-pv-panel></div>
+<div class="pv-card" data-pv-card><div class="pv-img">${art(RIDGE)}</div><b data-pv-ctitle>The Old Ridge Loop</b><span data-pv-chost>fieldnotes.blog</span></div>
+<div class="pv-hud" data-pv-hud><svg viewBox="0 0 24 24"><path d="M3.5 9.5h3.6L12 5.6v12.8l-4.9-3.9H3.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><i data-pv-hudfill></i></span></div>
+<div class="pv-dock" data-pv-dock><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b></b><i class="trash"></i></div>
+<div class="pv-bubble" data-pv-bubble><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pv-anchor" data-pv-anchor></div>
+<div class="pv-label" data-pv-label></div>
+<svg class="pv-cursor" data-pv-cursor viewBox="0 0 22 30"><path d="M2 2v22.5l5.6-5.3 3.6 8.4 3.6-1.5-3.5-8.3h7.9z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="pv-mouse" data-pv-mouse>
+  <svg viewBox="0 0 40 60">
+    <rect x="4" y="2" width="32" height="56" rx="16" fill="#fff" stroke="#c9d0de" stroke-width="1.5"/>
+    <path class="m-l" d="M20 3 A16 16 0 0 0 4.75 18 V22 H20 Z" fill="#eef1f7"/>
+    <path class="m-r" d="M20 3 A16 16 0 0 1 35.25 18 V22 H20 Z" fill="#eef1f7"/>
+    <path d="M20 3V22M4.75 22H35.25" stroke="#c9d0de" stroke-width="1.2"/>
+    <rect class="m-w" x="17" y="7" width="6" height="11" rx="3" fill="#b7bfd0"/>
+    <rect class="m-s" x="1" y="25" width="4" height="9" rx="2" fill="#b7bfd0"/>
+  </svg>
+  <span class="m-arrows"><i></i><i></i></span>
+</div>`;
+
+function makeScene(pv) {
+  pv.innerHTML = SCENE_HTML();
+  const world = $("[data-pv-world]", pv);
+  const win = $("[data-pv-win]", pv), win2 = $("[data-pv-win2]", pv), c = $("[data-pv-c]", pv), tabs = $$("[data-pv-tabs] b", pv);
+  const ghost = $("[data-pv-ghost]", pv), panel = $("[data-pv-panel]", pv), card = $("[data-pv-card]", pv);
+  const hud = $("[data-pv-hud]", pv), hudFill = $("[data-pv-hudfill]", pv), dockIcons = $$("[data-pv-dock] i", pv), dockSep = $("[data-pv-dock] b", pv);
+  const bubble = $("[data-pv-bubble]", pv), anchor = $("[data-pv-anchor]", pv), label = $("[data-pv-label]", pv);
+  const cursor = $("[data-pv-cursor]", pv), mouseEl = $("[data-pv-mouse]", pv), file = $("[data-pv-file]", pv);
+  const link = $(".pv-link", c);
+
+  let token = 0;
+  const W = (ms) => { const t = token; return new Promise((res, rej) => setTimeout(() => (t === token ? res() : rej("stop")), ms)); };
+  const WIN = { left: 16, top: 13, width: 58, height: 62 };
+  const WIN2 = { left: 34, top: 20, width: 52, height: 50 };
+  const VIS = { left: 0, top: 5.5, width: 100, height: 80 };
+  const setRect = (el, r) => Object.entries(r).forEach(([k, v]) => (el.style[k] = v + "%"));
+  const getRect = (el) => ["left", "top", "width", "height"].reduce((o, k) => ((o[k] = parseFloat(el.style[k])), o), {});
+  function moveWin(el, r, ms) {
+    el.style.transition = ms ? ["left", "top", "width", "height"].map((p) => `${p} ${ms}ms var(--ease)`).join(", ") : "none";
+    setRect(el, r);
+  }
+  function cur(x, y, ms = 650) {
+    cursor.style.transition = `left ${ms}ms var(--ease), top ${ms}ms var(--ease), transform .12s`;
+    cursor.style.left = x + "%"; cursor.style.top = y + "%";
+    return W(ms);
+  }
+  const down = (on) => cursor.classList.toggle("down", on);
+  function click() {
+    const r = document.createElement("span"); r.className = "pv-click";
+    r.style.left = cursor.style.left; r.style.top = cursor.style.top;
+    pv.appendChild(r); setTimeout(() => r.remove(), 500);
+    down(true); setTimeout(() => down(false), 130);
+  }
+  function mouse(btn, scroll) {
+    if (btn) mouseEl.dataset.btn = btn; else delete mouseEl.dataset.btn;
+    if (scroll) mouseEl.dataset.scroll = scroll; else delete mouseEl.dataset.scroll;
+  }
+  const say = (t) => { if (t) { label.textContent = t; label.classList.add("show"); } else label.classList.remove("show"); };
+  function slideC(y, ms, easing = "var(--ease)") { c.style.transition = `transform ${ms}ms ${easing}`; c.style.transform = `translateY(${y}%)`; return W(ms); }
+  async function flip(dir) {
+    c.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${dir < 0 ? 40 : -40}%)`, opacity: 0 }], { duration: 240, easing: "ease-in" });
+    await W(230);
+    c.classList.toggle("alt");
+    c.animate([{ transform: `translateX(${dir < 0 ? -30 : 30}%)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+    await W(380);
+  }
+  function at(el) {
+    const r = el.getBoundingClientRect(), p = pv.getBoundingClientRect();
+    return [((r.left + r.width / 2 - p.left) / p.width) * 100, ((r.top + r.height / 2 - p.top) / p.height) * 100];
+  }
+  const titleAt = () => { const r = getRect(win); return [r.left + r.width * 0.45, r.top + 3.6]; };
+  async function dragWin(x, y, ms) {
+    const [cx, cy] = titleAt(), r = getRect(win);
+    moveWin(win, { left: r.left + (x - cx), top: r.top + (y - cy), width: r.width, height: r.height }, ms);
+    await cur(x, y, ms);
+  }
+  function showGhost(r) { setRect(ghost, { left: r.left + 0.8, top: r.top + 1.2, width: r.width - 1.6, height: r.height - 2.4 }); ghost.style.opacity = 1; }
+  function shrinkInto(el, icon) {
+    const w = el.getBoundingClientRect(), i = icon.getBoundingClientRect();
+    el.style.transition = "transform .5s var(--ease), opacity .45s";
+    el.style.transform = `translate(${i.left + i.width / 2 - (w.left + w.width / 2)}px, ${i.top + i.height / 2 - w.bottom}px) scale(.06)`;
+    el.style.opacity = 0;
+  }
+  function unshrink(el) { el.style.transition = "transform .5s var(--ease), opacity .4s"; el.style.transform = ""; el.style.opacity = 1; }
+  function showPanel(kind, html) { panel.innerHTML = `<div class="dim"></div>${html}`; panel.dataset.kind = kind; void panel.offsetWidth; panel.classList.add("on"); }
+  async function snapTo(x, y, r) {
+    const [tx, ty] = titleAt(); await cur(tx, ty); down(true); await W(150);
+    await dragWin(x, y, 900); showGhost(r); await W(450); down(false);
+    ghost.style.opacity = 0; moveWin(win, r, 350); await W(1100);
+  }
+
+  function reset() {
+    [win, win2].forEach((el) => { el.style.transition = "none"; el.style.transform = ""; el.style.opacity = 1; });
+    setRect(win, WIN); setRect(win2, WIN2); win.style.zIndex = 2; win2.style.zIndex = 1;
+    c.style.transition = "none"; c.style.transform = ""; c.classList.remove("alt");
+    pv.classList.remove("tabs", "space2");
+    tabs.forEach((t, i) => t.classList.toggle("on", i === 0));
+    ghost.style.opacity = 0; panel.className = "pv-panel"; panel.innerHTML = "";
+    card.className = "pv-card"; $("[data-pv-ctitle]", pv).textContent = "The Old Ridge Loop"; $("[data-pv-chost]", pv).textContent = "fieldnotes.blog"; hud.classList.remove("show"); hudFill.style.transition = "none"; hudFill.style.width = "30%";
+    dockIcons.forEach((d, i) => { d.classList.toggle("on", i < 3); d.style.transform = ""; d.style.opacity = ""; });
+    bubble.style.transition = "none"; bubble.style.opacity = 0; bubble.style.left = "-6%"; bubble.style.transform = "";
+    anchor.style.opacity = 0; say(); mouse(); down(false);
+    file.style.display = "none"; link.style.background = "";
+    world.style.transition = "none"; world.style.transform = "";
+    cursor.style.transition = "none"; cursor.style.left = "64%"; cursor.style.top = "66%";
+    void pv.offsetWidth;
+  }
+
+  /* one short script per gesture */
+  const RUN = {
+    async side() { await cur(48, 52); mouse("side"); click(); say("Side button: Back"); await W(250); await flip(-1); await W(900); mouse(); say(); },
+    async smooth() { await cur(45, 55); mouse("wheel", "down"); await slideC(-26, 1500); await W(300); mouse("wheel", "up"); await slideC(0, 1500); mouse(); },
+    async reverse() { c.style.transform = "translateY(-26%)"; say("Reversed for the mouse only"); await cur(45, 55); mouse("wheel", "down"); await slideC(0, 1500); await W(500); mouse(); say(); },
+    async zoom() { say("Hold ⌃ Control"); await cur(40, 45); mouse("wheel", "up"); c.style.transition = "transform 1000ms var(--ease)"; c.style.transform = "scale(1.45)"; await W(1300); mouse("wheel", "down"); c.style.transform = "scale(1)"; await W(1100); mouse(); say(); },
+    async tabs() { pv.classList.add("tabs"); await cur(45, 50); mouse("right", "down"); down(true); for (const i of [1, 2]) { await W(650); tabs.forEach((t, j) => t.classList.toggle("on", j === i)); c.classList.toggle("alt"); } await W(700); down(false); mouse(); },
+    async rdrag() { await cur(62, 50); mouse("right"); down(true); await W(250); await cur(40, 50, 450); await flip(-1); down(false); mouse(); await W(400); },
+    async auto() { await cur(45, 48); mouse("wheel"); click(); anchor.style.left = "45%"; anchor.style.top = "48%"; anchor.style.opacity = 1; await W(300); mouse(); await slideC(-30, 2600, "linear"); anchor.style.opacity = 0; click(); await W(400); },
+    async edge() {
+      await cur(0.6, 50, 800); down(true);
+      bubble.style.top = "50%"; bubble.style.opacity = 0.5; void bubble.offsetWidth;
+      bubble.style.transition = "left 650ms var(--ease), opacity .2s, transform 650ms var(--ease)";
+      bubble.style.left = "3%"; bubble.style.opacity = 1; bubble.style.transform = "none";
+      await cur(14, 50, 650); await W(150); down(false);
+      bubble.style.opacity = 0; say("Back"); await flip(-1); await W(700); say();
+    },
+    async peek() { const [x, y] = at(link); await cur(x, y, 750); down(true); link.style.background = "rgba(116,69,240,.2)"; await W(550); card.className = "pv-card show"; await W(1700); card.classList.remove("show"); down(false); link.style.background = ""; await W(300); },
+    async top() { c.style.transform = "translateY(-30%)"; await cur(50, 2.6, 800); click(); await W(220); click(); await slideC(0, 800); await W(300); },
+    async ql() { file.style.display = ""; moveWin(win, { left: 5, top: 13, width: 52, height: 62 }, 0); win2.style.opacity = 0; const [x, y] = at($("i", file)); await cur(x, y, 800); down(true); await W(550); $("[data-pv-ctitle]", pv).textContent = "Trip.pdf"; $("[data-pv-chost]", pv).textContent = "PDF document · 2 pages"; card.className = "pv-card doc show"; await W(1500); card.classList.remove("show"); down(false); await W(300); },
+    async mission() { await cur(50, 2.6, 800); down(true); await W(150); showPanel("mc", '<div class="mc"><i></i><i></i><i></i><i></i></div>'); await cur(50, 24, 600); down(false); await W(1300); panel.classList.remove("on"); },
+    async cc() { await cur(86, 2.6, 800); down(true); await W(150); showPanel("cc", '<div class="cc glass"><b></b><b></b><b class="w"></b><b class="w"></b></div>'); await cur(86, 24, 600); down(false); say("Control Center"); await W(1500); panel.classList.remove("on"); say(); await W(300); },
+    async nc() { await cur(14, 2.6, 800); down(true); await W(150); showPanel("nc", '<div class="nc"><i class="glass"></i><i class="glass"></i></div>'); await cur(14, 24, 600); down(false); await W(1300); panel.classList.remove("on"); },
+    async home() {
+      await cur(12, 99, 800); down(true); await W(150);
+      [[win, "translate(-60%, -12%) scale(.9)"], [win2, "translate(60%, -12%) scale(.9)"]].forEach(([el, t]) => { el.style.transition = "transform .6s var(--ease), opacity .5s"; el.style.transform = t; el.style.opacity = 0; });
+      say("Desktop"); await cur(12, 78, 500); down(false); await W(1200);
+      [win, win2].forEach((el) => { el.style.transform = ""; el.style.opacity = 1; }); say(); await W(600);
+    },
+    async vol() { await cur(55, 2.6, 800); mouse("wheel", "up"); hud.classList.add("show"); hudFill.style.transition = ""; await W(150); hudFill.style.width = "85%"; await W(1100); mouse("wheel", "down"); hudFill.style.width = "45%"; await W(1000); hud.classList.remove("show"); mouse(); },
+    async shake() {
+      const [x, y] = titleAt(); await cur(x, y); down(true); await W(200);
+      const k = [0, -3, 3, -3, 3, -2, 0].map((v) => ({ translate: `${v}cqw 0` }));
+      win.animate(k, { duration: 700 }); cursor.animate(k, { duration: 700 });
+      await W(400); win2.style.transition = "opacity .4s"; win2.style.opacity = 0; say("Others hidden"); await W(1300); down(false); say();
+    },
+    half: () => snapTo(0.8, 45, { left: 0, top: VIS.top, width: 50, height: VIS.height }),
+    full: () => snapTo(50, 6.5, VIS),
+    quarter: () => snapTo(0.8, 7, { left: 0, top: VIS.top, width: 50, height: VIS.height / 2 }),
+    async mini() { const [x, y] = titleAt(); await cur(x, y); mouse("wheel"); click(); await W(250); shrinkInto(win, dockIcons[0]); await W(1300); mouse(); unshrink(win); await W(600); },
+    async dhide() { const [x, y] = at(dockIcons[0]); await cur(x, y - 1, 800); click(); await W(200); shrinkInto(win, dockIcons[0]); say("Hidden"); await W(1300); click(); unshrink(win); say(); await W(800); },
+    async dquit() { const ic = dockIcons[2], [x, y] = at(ic); await cur(x, y - 1, 800); mouse("wheel"); click(); await W(200); ic.classList.remove("on"); ic.style.transform = "scale(.85)"; ic.style.opacity = ".6"; say("Quit"); await W(350); ic.style.transform = ""; await W(1100); mouse(); say(); },
+    async dwin() {
+      const [x, y] = at(dockIcons[0]); await cur(x, y - 1, 800); mouse("wheel", "down");
+      for (let i = 0; i < 2; i++) {
+        await W(750);
+        const front = win.style.zIndex === "2" ? win2 : win, back = front === win ? win2 : win;
+        front.style.zIndex = 2; back.style.zIndex = 1;
+        front.animate([{ transform: "scale(.96)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
+      }
+      await W(700); mouse();
+    },
+    async dspace() {
+      const [x, y] = at(dockSep); await cur(x, y, 800); mouse("wheel", "down"); await W(350);
+      world.style.transition = "transform .45s cubic-bezier(.6,0,.4,1)"; world.style.transform = "translateX(-100%)"; await W(450);
+      pv.classList.add("space2"); win.style.opacity = 0; win2.style.opacity = 0;
+      world.style.transition = "none"; world.style.transform = "translateX(100%)"; void world.offsetWidth;
+      world.style.transition = "transform .45s cubic-bezier(.6,0,.4,1)"; world.style.transform = ""; say("Desktop 2");
+      await W(1500); say(); mouse();
+    },
+  };
+
+  /* play one gesture once; resolves when done, rejects with "stop" when interrupted */
+  async function once(id) { reset(); await W(350); await RUN[id](); await W(700); }
+  function stop() { token++; }
+  return { once, stop, reset };
+}
+
+/* Each feature card loops its own gesture while it's on screen. */
+function setupCards() {
+  $$(".card [data-scene]").forEach((pv) => {
+    const scene = makeScene(pv), id = pv.dataset.scene;
+    if (reduceMotion) return;
+    let on = false;
+    async function loop() {
+      for (;;) { try { await scene.once(id); } catch (e) { if (e !== "stop") console.error(e); return; } }
+    }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !on) { on = true; loop(); }
+      else if (!e.isIntersecting && on) { on = false; scene.stop(); }
+    }, { threshold: 0.3 }).observe(pv);
+  });
+}
+
+/* The hero screen plays four gestures in turn; the chips below show which one. */
+function setupHero() {
+  const pv = $("[data-scene=hero]");
+  if (!pv) return;
+  const scene = makeScene(pv), chips = $$("[data-chips] .chip");
+  const DUR = { edge: 3600, peek: 4300, half: 4600, cc: 4800 };
+  let i = 0, on = false;
+  function mark(k) {
+    chips.forEach((c, j) => {
+      c.classList.remove("on"); c.setAttribute("aria-pressed", j === k);
+      if (j === k) { c.style.setProperty("--dur", DUR[c.dataset.id] + "ms"); void c.offsetWidth; c.classList.add("on"); }
+    });
+  }
+  async function loop() {
+    for (;;) {
+      mark(i);
+      try { await scene.once(chips[i].dataset.id); } catch (e) { if (e !== "stop") console.error(e); return; }
+      i = (i + 1) % chips.length;
+    }
+  }
+  chips.forEach((c, j) => c.addEventListener("click", () => { scene.stop(); i = j; if (on) setTimeout(loop, 0); else mark(j); }));
+  if (reduceMotion) { mark(0); return; }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) { on = true; loop(); }
+    else if (!e.isIntersecting && on) { on = false; scene.stop(); }
+  }, { threshold: 0.3 }).observe(pv);
+}
+
+/* ======================= All 25 ======================= */
+const GROUPS = [
+  { name: "Mouse", color: "#7445f0", icon: '<rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    items: ["Side buttons: back and forward", "Smooth scrolling", "Reverse mouse scroll", "Control + scroll to zoom", "Right-click + scroll: switch tabs", "Right-click + drag: back and forward", "Middle-click autoscroll"] },
+  { name: "iPhone", color: "#f2541b", icon: '<rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    items: ["Swipe from edge: back and forward", "Hold a link to preview", "Double-click menu bar: top", "Hold a file to Quick Look", "Pull down middle: all windows", "Pull down right: Control Center", "Pull down left: notifications", "Swipe up from bottom: desktop"] },
+  { name: "Windows", color: "#0fa58f", icon: '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v16" stroke="currentColor" stroke-width="2"/>',
+    items: ["Scroll menu bar: volume", "Shake a window: hide others", "Drag to side: half screen", "Drag to top: full screen", "Drag to corner: quarter", "Middle-click title bar: minimize"] },
+  { name: "Dock", color: "#e0457b", icon: '<rect x="3" y="14" width="18" height="6" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/><rect x="10.5" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/><rect x="15" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/>',
+    items: ["Click icon: hide app", "Middle-click icon: quit", "Scroll on icon: switch windows", "Scroll on Dock: switch desktops"] },
+];
+function setupGroups() {
+  const el = $("[data-groups]");
+  if (!el) return;
+  el.innerHTML = GROUPS.map((g) => `<div class="group"><div class="group-head"><span class="sq" style="background:${g.color}"><svg viewBox="0 0 24 24">${g.icon}</svg></span><b>${g.name}</b><em>${g.items.length}</em></div><ul>${g.items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("");
+}
+
+/* ======================= The page itself can be swiped back ======================= */
+function setupPageEdge() {
+  if (coarse) return;
+  const b = $("[data-page-bubble]"), t = $("[data-page-toast]");
+  const NAMES = new Map([[".hero", "the top"], ["#features", "Features"], ["#all", "All gestures"], ["#buy", "Pricing"], ["#faq", "Questions"]]);
+  const ZONE = 14, TRIGGER = 90, SIZE = 54;
+  let s = null, tt;
+  const toast = (m) => { t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1600); };
+  const place = (x, y, sc, o) => { b.style.transform = `translate(${x}px, ${y - SIZE / 2}px) scale(${sc})`; b.style.opacity = o; };
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (s) {
+      const dx = Math.max(0, e.clientX - s.x), p = dx / TRIGGER;
+      const travel = -SIZE + (SIZE + 18) * Math.min(p < 1 ? p : 1 + Math.log(p) * 0.2, 1.3);
+      place(travel, s.y, 0.72 + 0.28 * Math.min(p, 1), Math.min(1, 0.5 + p));
+      const armed = p >= 1;
+      if (armed !== s.armed) { s.armed = armed; b.classList.toggle("armed", armed); }
+      return;
+    }
+    if (e.clientX <= ZONE) { b.style.transition = "transform .25s var(--ease), opacity .2s"; place(-SIZE + 14, e.clientY, 0.7, 0.85); }
+    else if (b.style.opacity !== "0") { b.style.transition = "transform .25s var(--ease), opacity .2s"; b.style.opacity = 0; }
+  });
+  addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.clientX > ZONE) return;
+    e.preventDefault();
+    s = { x: e.clientX, y: e.clientY, armed: false };
+    b.style.transition = "none";
+  });
+  addEventListener("pointerup", () => {
+    if (!s) return;
+    const armed = s.armed; s = null;
+    b.style.transition = "transform .3s var(--ease), opacity .25s"; b.style.opacity = 0; b.classList.remove("armed");
+    if (!armed) return;
+    const tops = [...NAMES.keys()].map((sel) => [sel, $(sel)]).filter(([, el]) => el).map(([sel, el]) => [sel, el.getBoundingClientRect().top + scrollY]);
+    const prev = tops.filter(([, top]) => top < scrollY - 40).pop();
+    if (!prev) { toast("You're already at the top"); return; }
+    scrollTo({ top: prev[0] === ".hero" ? 0 : prev[1] - 64, behavior: reduceMotion ? "auto" : "smooth" });
+    toast(`Back to ${NAMES.get(prev[0])}`);
+  });
+}
+
+/* ======================= Basics ======================= */
+function setupBasics() {
+  const [whole, cents = "00"] = CONFIG.price.replace(/[^0-9.]/g, "").split(".");
+  $$("[data-price]").forEach((el) => (el.textContent = CONFIG.price));
+  $$("[data-price-whole]").forEach((el) => (el.textContent = whole));
+  $$("[data-price-cents]").forEach((el) => (el.textContent = "." + cents));
+  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  const buy = $("[data-buy]");
+  if (CONFIG.buyUrl) buy.href = CONFIG.buyUrl;
+  else buy.addEventListener("click", (e) => { e.preventDefault(); $("[data-buy-note]").textContent = "Checkout opens at launch. Check back soon."; });
+  if (CONFIG.supportEmail) { $("[data-contact]").hidden = false; $("[data-contact-link]").href = "mailto:" + CONFIG.supportEmail; }
+  const nav = $(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 4);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  $$(".card, .group, .promises > div").forEach((el) => io.observe(el));
+}
+
+setupGroups();
+setupBasics();
+setupHero();
+setupCards();
+setupPageEdge();

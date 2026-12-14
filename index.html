@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gesto — Mac gestures, now on your mouse</title>
+  <meta name="description" content="Gesto brings 25 gestures from iPhone and Windows to any mouse on your Mac. Swipe from the edge to go back, snap windows, peek at links and more. One-time purchase.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Gesto — Mac gestures, now on your mouse">
+  <meta property="og:description" content="25 gestures from iPhone and Windows, for the mouse you already have.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#features">Skip to content</a>
+  <div class="page-bubble" data-page-bubble aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="page-toast" data-page-toast role="status" aria-live="polite"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#" aria-label="Gesto, back to top"><img src="favicon.svg" alt="" width="30" height="30"><span>Gesto</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#all">All gestures</a>
+        <a href="#buy">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-ink btn-sm" href="#buy">Buy <span data-price>$6.99</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-text">
+        <img class="hero-icon" src="favicon.svg" alt="" width="76" height="76">
+        <h1>Mac gestures,<br><span class="blue">now on your mouse.</span></h1>
+        <p class="lede">Gesto adds 25 gestures from iPhone and Windows to any mouse. Swipe back, snap windows, peek at links, and more.</p>
+        <div class="cta">
+          <a class="btn btn-blue" href="#buy">Buy for <span data-price>$6.99</span></a>
+          <a class="btn btn-soft" href="#features">See how it works</a>
+        </div>
+        <p class="meta">One-time purchase · macOS 26 or later</p>
+      </div>
+
+      <div class="wrap stage">
+        <svg class="stage-trail" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 240 C 220 60, 420 300, 640 140 S 1040 40, 1220 170" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+        <div class="screen screen-hero"><div class="pv" data-scene="hero" aria-hidden="true"></div></div>
+        <div class="chips" data-chips aria-label="Gesture demos">
+          <button type="button" class="chip" data-id="edge">Swipe to go back<i></i></button>
+          <button type="button" class="chip" data-id="peek">Hold to peek<i></i></button>
+          <button type="button" class="chip" data-id="half">Snap windows<i></i></button>
+          <button type="button" class="chip" data-id="cc">Pull down menu bar<i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="head center">
+          <p class="kicker">Features</p>
+          <h2>The moves you'll use<br>every single day.</h2>
+        </div>
+
+        <div class="cards">
+          <article class="card wide">
+            <div class="card-text">
+              <p class="label">Shake a window</p>
+              <h3>Shake to focus.</h3>
+              <p>Grab a window and give it a little shake. Every other window gets out of the way. Shake again to bring them back.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="shake" aria-hidden="true"></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-text">
+              <p class="label">Hold a file</p>
+              <h3>Quick Look, no keys.</h3>
+              <p>Hold a file on the desktop or in Finder to preview it right away.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="ql" aria-hidden="true"></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-text">
+              <p class="label">Right-click + scroll</p>
+              <h3>Flip through tabs.</h3>
+              <p>Hold the right button and roll the wheel to move between tabs.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="tabs" aria-hidden="true"></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-text">
+              <p class="label">Control + scroll</p>
+              <h3>Zoom like on Windows.</h3>
+              <p>Hold Control and roll the wheel to zoom in on anything.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="zoom" aria-hidden="true"></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-text">
+              <p class="label">Volume</p>
+              <h3>Scroll to turn it up.</h3>
+              <p>Point at the menu bar and roll the wheel. No keys needed.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="vol" aria-hidden="true"></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-text">
+              <p class="label">Mouse buttons</p>
+              <h3>Side buttons that work.</h3>
+              <p>Back and forward in every app, plus smooth scrolling for the wheel.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="side" aria-hidden="true"></div></div>
+          </article>
+
+          <article class="card">
+            <div class="card-text">
+              <p class="label">Dock</p>
+              <h3>A smarter Dock.</h3>
+              <p>Click an app's icon to hide it. Scroll on the Dock to switch desktops.</p>
+            </div>
+            <div class="screen"><div class="pv" data-scene="dhide" aria-hidden="true"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 25 -->
+    <section class="section tint" id="all">
+      <div class="wrap">
+        <div class="head center">
+          <p class="kicker">All 25 gestures</p>
+          <h2>Each one has its own switch.</h2>
+          <p>Keep the ones you love. Turn off the rest from the menu bar.</p>
+        </div>
+        <div class="groups" data-groups></div>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <section class="section promises-wrap">
+      <div class="wrap promises">
+        <div><span class="pi"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Private</b><span>No account, no tracking. Nothing leaves your Mac.</span></div>
+        <div><span class="pi"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Light</b><span>Lives quietly in your menu bar and starts with your Mac.</span></div>
+        <div><span class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Any mouse</b><span>Clicks stay clicks, and your trackpad stays the same.</span></div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="buy">
+      <div class="wrap">
+        <div class="buy">
+          <svg class="buy-trail" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 330 C 120 200, 220 380, 340 220 S 520 80, 620 140" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+          <img src="favicon.svg" alt="" width="72" height="72">
+          <h2>Pay once.<br>Keep every gesture.</h2>
+          <div class="price"><span class="cur">$</span><span data-price-whole>6</span><span class="cents" data-price-cents>.99</span></div>
+          <p class="once">One time · No subscription</p>
+          <a class="btn btn-white btn-big" href="#" data-buy>Buy Gesto</a>
+          <p class="buy-note" data-buy-note>All 25 gestures · macOS 26 or later · Apple silicon</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-wrap" id="faq">
+      <div class="wrap narrow">
+        <div class="head center"><h2>Questions</h2></div>
+        <div class="faq">
+          <details><summary>Why does Gesto need Accessibility access?</summary><p>To see where your mouse is and what's under it, for example whether you're holding a link. It all happens on your Mac and nothing is recorded or sent.</p></details>
+          <details><summary>Will my normal clicks still work?</summary><p>Yes. Gestures only start at the very edge of the screen, or when you hold. A quick click is still a click, and a drag is still a drag.</p></details>
+          <details><summary>Does it change my trackpad?</summary><p>No. Smooth and reverse scrolling only apply to the mouse wheel. Your trackpad works exactly as before.</p></details>
+          <details><summary>Which mice work?</summary><p>Any mouse. Side buttons work if yours has them, and middle-click gestures need a wheel you can click.</p></details>
+          <details><summary>Can I turn gestures off?</summary><p>Every gesture has its own switch in the menu bar, and Pause All turns everything off at once.</p></details>
+          <details><summary>Which Macs are supported?</summary><p>Macs with Apple silicon running macOS 26 or later.</p></details>
+        </div>
+        <p class="contact" data-contact hidden>Still stuck? <a data-contact-link href="#">Email us</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot">
+      <a class="brand" href="#"><img src="favicon.svg" alt="" width="24" height="24"><span>Gesto</span></a>
+      <nav aria-label="Footer"><a href="#features">Features</a><a href="#all">All gestures</a><a href="#buy">Pricing</a><a href="#faq">FAQ</a></nav>
+      <span class="copy">© <span data-year>2026</span> Gesto</span>
+    </div>
+  </footer>
+</body>
+</html>

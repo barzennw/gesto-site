@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9d7bff"/>
+      <stop offset="1" stop-color="#6334e6"/>
+    </linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#2e1580" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="29" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="62" rx="29" fill="url(#hi)" opacity=".55"/>
+  <g filter="url(#s)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86.6 41.4 A32 32 0 1 0 96 64 H70" stroke-width="12"/>
+  </g>
+  <circle cx="86.6" cy="41.4" r="10" fill="#fff" filter="url(#s)"/>
+  <circle cx="86.6" cy="41.4" r="4.2" fill="#7445f0"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="28.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+</svg>
