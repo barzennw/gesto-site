@@ -266,21 +266,77 @@ function setupHero() {
 }
 
 /* ======================= All 25 ======================= */
-const GROUPS = [
-  { name: "Mouse", color: "#7445f0", icon: '<rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    items: ["Side buttons: back and forward", "Smooth scrolling", "Reverse mouse scroll", "Control + scroll to zoom", "Right-click + scroll: switch tabs", "Right-click + drag: back and forward", "Middle-click autoscroll"] },
-  { name: "iPhone", color: "#f2541b", icon: '<rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    items: ["Swipe from edge: back and forward", "Hold a link to preview", "Double-click menu bar: top", "Hold a file to Quick Look", "Pull down menu bar middle: all windows", "Pull down menu bar right: Control Center", "Pull down menu bar left: notifications", "Swipe up from bottom: desktop"] },
-  { name: "Windows", color: "#0fa58f", icon: '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v16" stroke="currentColor" stroke-width="2"/>',
-    items: ["Scroll menu bar: volume", "Shake a window: hide others", "Drag to side: half screen", "Drag to top: full screen", "Drag to corner: quarter", "Middle-click title bar: minimize"] },
-  { name: "Dock", color: "#e0457b", icon: '<rect x="3" y="14" width="18" height="6" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/><rect x="10.5" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/><rect x="15" y="15.8" width="3" height="2.4" rx=".8" fill="currentColor"/>',
-    items: ["Click Dock icon: hide app", "Middle-click Dock icon: quit", "Scroll on Dock icon: switch windows", "Scroll on Dock: switch desktops"] },
+/* All 25 gestures: a small drawing for each. Hover a card and its arrow draws itself. */
+const GESTURES = [
+  ["side", "Side buttons", "Back and forward"], ["smooth", "Smooth scrolling", "Like a trackpad"], ["reverse", "Reverse scroll", "Mouse only"],
+  ["zoom", "Control + scroll", "Zoom in and out"], ["tabs", "Right-click + scroll", "Switch tabs"],
+  ["rdrag", "Right-click + drag", "Back and forward"], ["auto", "Middle-click", "Autoscroll"], ["edge", "Swipe from edge", "Back and forward"],
+  ["peek", "Hold a link", "Preview it"], ["top", "Double-click menu bar", "Jump to top"],
+  ["ql", "Hold a file", "Quick Look"], ["mission", "Pull down menu bar", "All windows"], ["cc", "Pull down top right", "Control Center"],
+  ["nc", "Pull down top left", "Notifications"], ["home", "Swipe up from bottom", "Show desktop"],
+  ["vol", "Scroll menu bar", "Volume"], ["shake", "Shake a window", "Hide the others"], ["half", "Drag to side", "Half screen"],
+  ["full", "Drag to top", "Full screen"], ["quarter", "Drag to corner", "Quarter screen"],
+  ["mini", "Middle-click title bar", "Minimize"], ["dhide", "Click Dock icon", "Hide app"], ["dquit", "Middle-click Dock icon", "Quit app"],
+  ["dwin", "Scroll on Dock icon", "Switch windows"], ["dspace", "Scroll on Dock", "Switch desktops"],
 ];
-function setupGroups() {
-  const el = $("[data-groups]");
-  if (!el) return;
-  // One plain list of all gestures, no group titles.
-  el.innerHTML = `<div class="group all"><ul>${GROUPS.flatMap((g) => g.items).map((t) => `<li>${t}</li>`).join("")}</ul></div>`;
+
+const V = "#7445f0", VL = "#e9e1ff", LN = "#ddd3f8", FILL = "#f6f3fe";
+const MB = `<rect x="8" y="8" width="144" height="10" fill="#efe9fd"/><circle cx="16" cy="13" r="1.8" fill="#b8a9e8"/><rect x="22" y="11.5" width="12" height="3" rx="1.5" fill="#d3c8f4"/><rect x="38" y="11.5" width="10" height="3" rx="1.5" fill="#d3c8f4"/><rect x="128" y="11.5" width="16" height="3" rx="1.5" fill="#d3c8f4"/>`;
+const DOCK = (hi = -1, extra = "") => `<rect x="40" y="81" width="80" height="11" rx="4.5" fill="#fff" stroke="${LN}"/>` +
+  ["#ff9f43", "#4dabf7", V, "#ff6b8b", "#20c997"].map((c, i) => `<rect x="${46 + i * 14.5}" y="83.5" width="9" height="6" rx="2" fill="${c}"${i === hi ? ` stroke="${V}" stroke-width="0"` : ""}/>`).join("") + extra;
+const W = (x, y, w, h, o = {}) => `<g${o.cls ? ` class="${o.cls}"` : ""}${o.op ? ` opacity="${o.op}"` : ""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4.5" fill="#fff" stroke="${o.stroke || LN}"${o.dash ? ' stroke-dasharray="3 3"' : ""}/>` +
+  `<path d="M${x + 0.5} ${y + 8}h${w - 1}" stroke="${LN}"/><circle cx="${x + 5}" cy="${y + 4}" r="1.3" fill="#ff8a80"/><circle cx="${x + 9.5}" cy="${y + 4}" r="1.3" fill="#ffd166"/><circle cx="${x + 14}" cy="${y + 4}" r="1.3" fill="#7bd88f"/>` +
+  (o.blank ? "" : `<rect x="${x + 6}" y="${y + 13}" width="${w * 0.55}" height="3" rx="1.5" fill="#e3dafc"/>` + (h > 26 ? `<rect x="${x + 6}" y="${y + 19}" width="${w * 0.75}" height="2.5" rx="1.25" fill="#efeafc"/><rect x="${x + 6}" y="${y + 24}" width="${w * 0.45}" height="2.5" rx="1.25" fill="#efeafc"/>` : "")) +
+  (o.inner || "") + `</g>`;
+const CUR = (x, y) => `<path class="cur" transform="translate(${x} ${y})" d="M0 0v11.5l3-2.6 2.2 4.6 2-0.9-2.2-4.5h4.1z" fill="#14121c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/>`;
+const AR = (d) => `<path class="ar" d="${d}" pathLength="1" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hd)"/>`;
+const MOUSE = (x, y, hl, s = 1) => {
+  const b = `<rect x="0" y="0" width="22" height="34" rx="11" fill="#fff" stroke="#c9bcf2" stroke-width="1.4"/><path d="M11 0.5v13M0.6 13.5h20.8" stroke="#e1d9fa" stroke-width="1.2"/>`;
+  const h = { left: `<path d="M11 0.7A10.3 10.3 0 0 0 0.7 11v2.5H11z" fill="${VL}"/>`, right: `<path d="M11 0.7A10.3 10.3 0 0 1 21.3 11v2.5H11z" fill="${VL}"/>`,
+    mid: `<rect x="9" y="4" width="4" height="7" rx="2" fill="${V}"/>`, side: `<rect x="-2.2" y="15" width="3.2" height="8" rx="1.4" fill="${V}"/>` }[hl] || "";
+  const wheel = hl === "mid" ? "" : `<rect x="9.4" y="4.5" width="3.2" height="6" rx="1.6" fill="#cdbff5"/>`;
+  return `<g class="mouse" transform="translate(${x} ${y}) scale(${s})">${b}${h}${wheel}</g>`;
+};
+const ZONE = (x, y, w, h) => `<rect class="zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${VL}" stroke="${V}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+const KEY = (x, y, t) => `<rect x="${x}" y="${y}" width="16" height="14" rx="3.5" fill="#fff" stroke="#c9bcf2"/><text x="${x + 8}" y="${y + 10.5}" text-anchor="middle" font-size="9" font-weight="700" fill="${V}" font-family="system-ui">${t}</text>`;
+
+const ART = {
+  side: MOUSE(22, 46, "side", 1.15) + W(62, 26, 82, 56) + AR("M128 62H84"),
+  smooth: W(22, 22, 92, 66) + AR("M132 28c10 10-8 20 0 30s-8 18 0 26"),
+  reverse: MOUSE(69, 30, "mid", 1.1) + AR("M40 74V34") + AR("M122 34V74"),
+  zoom: KEY(16, 70, "⌃") + W(40, 22, 104, 66, { blank: true, inner: `<circle class="pulse" cx="90" cy="54" r="15" fill="${FILL}" stroke="${V}" stroke-width="2.2"/><path d="M101 65l9 9" stroke="${V}" stroke-width="3" stroke-linecap="round"/><path d="M84 54h12M90 48v12" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/>` }),
+  tabs: W(14, 24, 106, 64, { inner: `<rect x="20" y="40" width="26" height="8" rx="2.5" fill="${FILL}" stroke="${LN}"/><rect x="50" y="40" width="26" height="8" rx="2.5" fill="${V}"/><rect x="80" y="40" width="26" height="8" rx="2.5" fill="${FILL}" stroke="${LN}"/>` }) + AR("M44 68H92") + MOUSE(128, 46, "right"),
+  rdrag: W(14, 24, 106, 64) + AR("M100 66H36") + MOUSE(128, 46, "right"),
+  auto: W(20, 20, 120, 70, { inner: `<circle cx="80" cy="56" r="10" fill="#fff" stroke="${V}" stroke-width="1.8"/><path d="M80 49.5l3 3.5h-6zM80 62.5l3-3.5h-6z" fill="${V}"/><circle cx="80" cy="56" r="1.6" fill="${V}"/>` }) + AR("M80 70V84"),
+  edge: MB + W(34, 26, 104, 60) + `<rect x="8" y="18" width="5" height="78" fill="${V}" opacity=".3"/>` + AR("M14 56H46") + CUR(10, 46),
+  peek: W(12, 24, 76, 64, { inner: `<rect x="18" y="58" width="34" height="3" rx="1.5" fill="${V}"/>` }) + W(66, 30, 82, 58, { cls: "pop", stroke: V, inner: `<path d="M72 80l14-14 10 9 8-6 14 11z" fill="${VL}"/><circle cx="130" cy="50" r="5" fill="#ffd166"/>` }) + CUR(44, 56),
+  top: MB + W(30, 26, 100, 62) + `<circle class="pulse" cx="80" cy="13" r="6" fill="none" stroke="${V}" stroke-width="1.5"/>` + AR("M80 80V40") + CUR(78, 10),
+  ql: `<g><path d="M22 34h16l7 7v27H22z" fill="#fff" stroke="#c9bcf2"/><path d="M38 34v7h7" fill="none" stroke="#c9bcf2"/><rect x="26" y="48" width="14" height="2.5" rx="1.2" fill="#e3dafc"/><rect x="26" y="54" width="11" height="2.5" rx="1.2" fill="#e3dafc"/></g>` + W(64, 20, 84, 70, { cls: "pop", stroke: V, blank: true, inner: `<path d="M70 84l20-22 13 12 10-8 29 18z" fill="${VL}"/><circle cx="130" cy="42" r="6" fill="#ffd166"/>` }) + CUR(34, 52),
+  mission: MB + AR("M80 15V38") + W(12, 48, 40, 30, { op: 1 }) + W(60, 44, 40, 34) + W(108, 48, 40, 30),
+  cc: MB + AR("M128 15V30") + `<g class="pop"><rect x="92" y="34" width="56" height="54" rx="8" fill="#fff" stroke="${V}"/><rect x="98" y="40" width="21" height="21" rx="6" fill="${V}"/><rect x="122" y="40" width="20" height="21" rx="6" fill="${VL}"/><rect x="98" y="65" width="44" height="8" rx="4" fill="${VL}"/><rect x="98" y="65" width="28" height="8" rx="4" fill="${V}" opacity=".7"/><rect x="98" y="77" width="44" height="6" rx="3" fill="${VL}"/></g>` + W(14, 30, 64, 52, { op: 0.6 }),
+  nc: MB + AR("M30 15V26") + `<g class="pop"><rect x="14" y="30" width="76" height="20" rx="7" fill="#fff" stroke="${V}"/><rect x="19" y="35" width="10" height="10" rx="3" fill="${V}"/><rect x="33" y="36" width="34" height="3" rx="1.5" fill="#d3c8f4"/><rect x="33" y="42" width="48" height="2.5" rx="1.2" fill="#ece6fb"/><rect x="14" y="54" width="76" height="20" rx="7" fill="#fff" stroke="${LN}"/><rect x="19" y="59" width="10" height="10" rx="3" fill="#ff9f43"/><rect x="33" y="60" width="30" height="3" rx="1.5" fill="#d3c8f4"/></g>` + W(98, 34, 48, 50, { op: 0.6 }),
+  home: W(-20, 22, 46, 44, { op: 0.8 }) + W(134, 30, 46, 44, { op: 0.8 }) + `<g><rect x="58" y="32" width="14" height="11" rx="2.5" fill="#4dabf7"/><rect x="86" y="32" width="14" height="11" rx="2.5" fill="#ff9f43"/><rect x="72" y="50" width="14" height="11" rx="2.5" fill="${V}"/></g>` + `<rect x="8" y="91" width="144" height="5" fill="${V}" opacity=".3"/>` + AR("M80 92V68"),
+  vol: MB + `<path d="M64 46h7l9-7v26l-9-7h-7z" fill="${V}"/><path class="wave1" d="M86 45a10 10 0 0 1 0 14" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/><path class="wave2" d="M91 40a17 17 0 0 1 0 24" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/><rect x="52" y="74" width="56" height="5" rx="2.5" fill="${VL}"/><rect class="vbar" x="52" y="74" width="38" height="5" rx="2.5" fill="${V}"/>` + CUR(118, 10),
+  shake: W(14, 26, 44, 34, { op: 0.35, dash: true }) + W(108, 52, 42, 34, { op: 0.35, dash: true }) + `<g class="shake">` + W(54, 30, 56, 46) + `</g><path d="M44 50l-6 4 6 4M120 50l6 4-6 4" fill="none" stroke="${V}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  half: ZONE(12, 12, 66, 80) + W(66, 34, 64, 44) + AR("M68 56H36") + CUR(94, 36),
+  full: ZONE(12, 12, 136, 80) + W(48, 44, 64, 40) + AR("M80 44V22") + CUR(76, 46),
+  quarter: ZONE(12, 12, 66, 38) + W(70, 46, 64, 40) + AR("M72 48L40 28") + CUR(96, 48),
+  mini: W(28, 16, 104, 50, { inner: `<rect x="70" y="19" width="20" height="2.5" rx="1.2" fill="#d3c8f4"/>` }) + AR("M80 62V78") + DOCK() + MOUSE(138, 22, "mid", 0.6) + CUR(86, 18),
+  dhide: W(40, 18, 80, 50, { op: 0.35, dash: true }) + AR("M80 52V74") + DOCK(2, `<circle cx="80.5" cy="94.5" r="1.2" fill="${V}"/>`) + CUR(80, 86),
+  dquit: DOCK(2) + `<g class="pop"><circle cx="86" cy="80" r="6" fill="#ff5f57"/><path d="M83.6 77.6l4.8 4.8M88.4 77.6l-4.8 4.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>` + MOUSE(68, 26, "mid", 0.9) + AR("M80 60V72"),
+  dwin: W(26, 20, 52, 38, { op: 0.5 }) + W(54, 16, 52, 42, { stroke: V }) + W(82, 20, 52, 38, { op: 0.5 }) + AR("M60 68c10 6 30 6 40 0") + DOCK(2),
+  dspace: `<g><rect x="20" y="22" width="52" height="40" rx="5" fill="#fff" stroke="${LN}"/><rect x="88" y="22" width="52" height="40" rx="5" fill="#fff" stroke="${V}"/><rect x="26" y="30" width="24" height="16" rx="3" fill="#efeafc"/><rect x="94" y="30" width="30" height="20" rx="3" fill="${VL}"/></g>` + AR("M60 70H100") + DOCK(),
+};
+
+function setupGallery() {
+  const grid = $("[data-gallery]");
+  if (!grid) return;
+  grid.innerHTML = GESTURES.map(([id, g, r], i) => `<li class="gc" style="--i:${i}">
+    <svg viewBox="0 0 160 104" aria-hidden="true"><defs><marker id="hd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1l6 4-6 4" fill="none" stroke="${V}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="sc${i}"><rect x="8" y="8" width="144" height="88" rx="9"/></clipPath></defs>
+      <rect x="8" y="8" width="144" height="88" rx="9" fill="#fff"/><g clip-path="url(#sc${i})">${ART[id]}</g><rect x="8.5" y="8.5" width="143" height="87" rx="8.5" fill="none" stroke="#e4dcf8"/></svg>
+    <b>${g}</b><span>${r}</span></li>`).join("");
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); grid.classList.add("shown"); } }, { rootMargin: "0px 0px -20% 0px" });
+  io.observe(grid);
 }
 
 /* ======================= The page itself can be swiped back ======================= */
@@ -368,13 +424,13 @@ function setupBasics() {
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 4);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-  $$(".card, .group, .promises > div").forEach((el) => io.observe(el));
+  $$(".card, .promises > div").forEach((el) => io.observe(el));
 }
 
 if (document.body.classList.contains("install")) {
   setupBasics();          // the install page: prices, download link, checkout
 } else {
-  setupGroups();
+  setupGallery();
   setupBasics();
   setupHero();
   setupCards();
