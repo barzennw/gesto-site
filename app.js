@@ -10,7 +10,7 @@ const CONFIG = {
   checkoutUrl: "https://www.kelviq.com/buy/75a55287-871c-40ce-9516-1014d026a41b/?enabled=gesto&plan_identifier=gesto&charge_period=ONE_TIME",
   // The Mac download. build.sh copies the newest dist/Gesto.dmg next to index.html.
   downloadUrl: "Gesto.dmg",
-  supportEmail: "",  // shown under the FAQ when set
+  supportEmail: "",
 };
 // ---------------------------------------------------------------------------
 
@@ -235,34 +235,6 @@ function setupCards() {
       else if (!e.isIntersecting && on) { on = false; scene.stop(); }
     }, { threshold: 0.3 }).observe(pv);
   });
-}
-
-/* The hero screen plays four gestures in turn; the chips below show which one. */
-function setupHero() {
-  const pv = $("[data-scene=hero]");
-  if (!pv) return;
-  const scene = makeScene(pv), chips = $$("[data-chips] .chip");
-  const DUR = { edge: 3600, peek: 4300, half: 4600, cc: 4800 };
-  let i = 0, on = false;
-  function mark(k) {
-    chips.forEach((c, j) => {
-      c.classList.remove("on"); c.setAttribute("aria-pressed", j === k);
-      if (j === k) { c.style.setProperty("--dur", DUR[c.dataset.id] + "ms"); void c.offsetWidth; c.classList.add("on"); }
-    });
-  }
-  async function loop() {
-    for (;;) {
-      mark(i);
-      try { await scene.once(chips[i].dataset.id); } catch (e) { if (e !== "stop") console.error(e); return; }
-      i = (i + 1) % chips.length;
-    }
-  }
-  chips.forEach((c, j) => c.addEventListener("click", () => { scene.stop(); i = j; if (on) setTimeout(loop, 0); else mark(j); }));
-  if (reduceMotion) { mark(0); return; }
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !on) { on = true; loop(); }
-    else if (!e.isIntersecting && on) { on = false; scene.stop(); }
-  }, { threshold: 0.3 }).observe(pv);
 }
 
 /* ======================= All 25 ======================= */
