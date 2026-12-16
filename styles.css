@@ -123,7 +123,7 @@ button { font: inherit; color: inherit; }
 /* all 25 */
 
 /* promises */
-.promises-wrap { padding-bottom: clamp(40px, 5vw, 64px); }
+.promises-wrap { padding-top: 0; padding-bottom: clamp(40px, 5vw, 64px); }
 .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
 @media (max-width: 760px) { .promises { grid-template-columns: 1fr; gap: 32px; } }
 .promises b { display: block; font-size: 18px; margin-top: 14px; }
@@ -547,3 +547,29 @@ button { font: inherit; color: inherit; }
 /* New logo (Figma · Style 3) */
 .brand .logo { height: 26px; width: auto; border-radius: 0; }
 .foot .brand .logo { height: 22px; }
+
+/* Download button: the Apple logo, nudged up a hair so it sits on the text's baseline */
+.btn .apple { margin-top: -3px; }
+
+/* Which mice work: four mice, each part that unlocks gestures in violet */
+.mice { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 960px) { .mice { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .mice { gap: 10px; } .mice li { padding: 20px 12px 18px; border-radius: 20px; } .mice .mouse { width: 60px; height: 60px; } .mice b { font-size: 16px; } .mice p { font-size: 13.5px; } }
+.mice li { background: var(--tint); border-radius: 24px; padding: 28px 24px 26px; text-align: center; }
+.mice .mouse { width: 72px; height: 72px; color: var(--ink); display: block; margin: 0 auto 14px; }
+.mice-n { display: inline-block; font-size: 13px; font-weight: 650; color: var(--blue); background: var(--blue-l); padding: 3px 10px; border-radius: 99px; }
+.mice b { display: block; font-size: 18px; margin-top: 10px; }
+.mice p { color: var(--ink-2); font-size: 15px; margin: 6px auto 0; max-width: 240px; }
+.mice-note { text-align: center; color: var(--ink-2); font-size: 15px; margin-top: 28px; }
+
+/* Price card: a thin light that slowly travels around the edge */
+@property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.buy::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--beam), transparent 0 78%, rgba(255,255,255,.95) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam 7s linear infinite;
+}
+@keyframes beam { to { --beam: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .buy::after { animation: none; opacity: 0; } }
