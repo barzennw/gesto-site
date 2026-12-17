@@ -15,7 +15,7 @@ Then open http://localhost:8000. To put it live, upload the folder's contents to
 1. **Add `Gesto.dmg`** next to `index.html`. The Download buttons link to it and it is not in this folder.
 2. **The Buy buttons open the live checkout.** While testing, change `checkoutUrl` at the top of `app.js` to the sandbox link.
 3. **Set `supportEmail`** at the top of `app.js`. While it is empty, the "Email us" line stays hidden.
-4. **The share image address is fixed** to `https://gesto-site.vercel.app/og.png` in `index.html`. Change it if the domain changes.
+4. **The share image address is fixed** to `https://trygesto.com/og.png` in `index.html`. Change it if the domain changes.
 
 ## Files
 
