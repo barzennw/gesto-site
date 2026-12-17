@@ -343,9 +343,10 @@ const night = () => {
     });
   }
 
-  setupNavGlass(); setupSheen(); setupSpotlight();};
+  setupNavGlass(); setupSheen(); setupSpotlight(); setupReveals(); setupNavSpy(); setupField(); setupPaid(); setupSound(); setupTilt(); setupChipState(); setupAway();
+};
 /* Safari can run this before styles.css has arrived, when every colour still reads as empty, so wait for it */
 {
-  const sheet = document.querySelector('link[href="styles.css"]');
+  const sheet = document.querySelector('link[href^="styles.css"]');
   if (sheet.sheet) night(); else sheet.addEventListener("load", night, { once: true });
 }
