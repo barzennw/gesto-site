@@ -3,13 +3,13 @@
   <channel>
     <title>Gesto</title>
     <item>
-      <title>Gesto 1.0.1</title>
-      <pubDate>Thu, 17 Dec 2026 15:18:52 +0000</pubDate>
-      <sparkle:version>2</sparkle:version>
-      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <title>Gesto 1.0.2</title>
+      <pubDate>Thu, 17 Dec 2026 15:28:43 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>New gold app icon and setup window to match the new look.</p>]]></description>
-      <enclosure url="https://raw.githubusercontent.com/barzennw/gesto-site/main/releases/Gesto-1.0.1.dmg" type="application/octet-stream" sparkle:edSignature="sIUVZUsYsanjGNDTRTAk5jv2OPAPAfNdOhj+XuBQ1MAfklv3nUMyzhj2Ho5+V+tfip0uB6xbrCw36y4gKA8iBw==" length="2112009" />
+      <description><![CDATA[<p>Installing is one double-click: Gesto moves itself to Applications and opens.</p>]]></description>
+      <enclosure url="https://raw.githubusercontent.com/barzennw/gesto-site/main/releases/Gesto-1.0.2.dmg" type="application/octet-stream" sparkle:edSignature="SCIjNQDmI3yz9qT2MSWzewa9LpUc1WyxIFeXIaURKxVd5KUszRkG82l4qqmbItohuxqs/ma948wrBaHJKqBlDA==" length="2120868" />
     </item>
   </channel>
 </rss>
