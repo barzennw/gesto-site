@@ -3,89 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gesto for Mac</title>
+  <title>Gesto for Mac: 25 gestures for any mouse</title>
   <meta name="description" content="Gesto brings 25 gestures from iPhone and Windows to any mouse on your Mac. Swipe from the edge to go back, snap windows, peek at links and more. One-time purchase.">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light">
-  <meta property="og:title" content="Gesto — Mac gestures, now on your mouse">
-  <meta property="og:description" content="25 gestures from iPhone and Windows, for the mouse you already have.">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#09090B">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:title" content="Gesto: 25 mouse gestures for your Mac">
   <meta property="og:description" content="Swipe back, snap windows, peek at links and more, with any mouse. Pay once, $6.99.">
-  <meta property="og:image" content="https://barzennw.github.io/gesto-site/og.png">
+  <meta property="og:image" content="https://gesto-site.vercel.app/og.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap"></noscript>
+  <script>document.documentElement.classList.add("js");if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")</script>
   <link rel="stylesheet" href="styles.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/@kelviq/js-checkout@1/dist/kelviq.js"></script>
   <script defer src="hero.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="night.js"></script>
+  <script defer src="butterfly.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@kelviq/js-checkout@1/dist/kelviq.js"></script>
 </head>
 <body>
-  <a class="skip" href="#features">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sky" aria-hidden="true"></div>
   <div class="page-bubble" data-page-bubble aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="page-toast" data-page-toast role="status" aria-live="polite"></div>
 
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#" aria-label="Gesto, back to top"><img class="logo" src="logo.svg" alt="Gesto" width="96" height="21"></a>
-      <nav class="nav-links" aria-label="Main">
+      <a class="brand" href="#" aria-label="Gesto, back to top"><img class="logo" src="logo.svg" alt="Gesto" width="80" height="24"></a>
+      <nav class="nav-links" id="site-nav" aria-label="Main">
         <a href="#features">Features</a>
         <a href="#all">All gestures</a>
         <a href="#buy">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="install.html">Install</a>
       </nav>
-      <a class="btn btn-ink btn-sm" href="Gesto.dmg" data-download download>Download</a>
-      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span></button>
+      <button class="snd" type="button" data-sound aria-pressed="false" aria-label="Ambient sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-3.7v12.4L7 14.5H4z"/><path class="w" d="M15.2 9.3a4 4 0 0 1 0 5.4M17.9 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="x" d="m15.6 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button>
+      <a class="btn btn-sm" href="Gesto.dmg" data-download download><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-menu><span></span><span></span></button>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap hero-text">
-        <img class="hero-icon" src="icon.png" alt="" width="96" height="96">
-        <h1>Mac gestures,<br><span class="blue">now on your mouse.</span></h1>
+  <main id="main">
+    <!-- Hero: the promise and the two buttons -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Mac gestures, <span class="gold">now on your mouse</span></h1>
+      <div class="hero-side">
         <p class="lede">Gesto adds 25 gestures from iPhone and Windows to any mouse. Swipe back, snap windows, peek at links, and more.</p>
         <div class="cta">
-          <a class="btn btn-blue" href="Gesto.dmg" data-download download><svg class="apple" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
-          <a class="btn btn-soft" href="#buy" data-buy>Buy for <span data-price>$6.99</span></a>
+          <a class="lm" href="Gesto.dmg" data-download download data-lm><span class="well"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>Download for Mac</a>
+          <a class="ghost" href="#buy" data-buy>Buy for <b data-price>$6.99</b></a>
         </div>
-        <p class="meta">Free download · Activate with your license key · macOS 26 or later</p>
       </div>
+    </section>
 
-      <div class="wrap stage">
-        <svg class="stage-trail" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 240 C 220 60, 420 300, 640 140 S 1040 40, 1220 170" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
-        <div class="screen screen-hero"><div class="pv" data-scene="hero" aria-hidden="true"></div></div>
-        <div class="chips" data-chips aria-label="Gesture demos">
-          <button type="button" class="chip" data-id="edge">Swipe to go back<i></i></button>
-          <button type="button" class="chip" data-id="peek">Hold to peek<i></i></button>
-          <button type="button" class="chip" data-id="half">Snap windows<i></i></button>
-          <button type="button" class="chip" data-id="cc">Pull down menu bar<i></i></button>
+
+    <!-- Live demo -->
+    <section class="section demo" id="demo">
+      <div class="wrap">
+        <div class="head center" data-rise>
+          <h2>See it on a Mac</h2>
+          <p>Drawn live in your browser, not a video. Pick a gesture to watch it.</p>
         </div>
+        <div class="stage" data-rise>
+          <div class="screen screen-hero"><div class="pv" data-scene="hero" aria-hidden="true"></div></div>
+          <div class="chips" data-chips role="group" aria-label="Gesture demos">
+            <button type="button" class="chip" data-id="edge">Swipe to go back<i></i></button>
+            <button type="button" class="chip" data-id="peek">Hold to peek<i></i></button>
+            <button type="button" class="chip" data-id="half">Snap windows<i></i></button>
+            <button type="button" class="chip" data-id="cc">Pull down menu bar<i></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One line, read word by word -->
+    <section class="say" aria-label="What Gesto is">
+      <div class="wrap">
+        <p class="say-text" data-words>The gestures you know from iPhone and Windows. Now on the mouse you already have.</p>
       </div>
     </section>
 
     <!-- Features -->
     <section class="section" id="features">
       <div class="wrap">
-        <div class="head center">
-          <p class="kicker">Features</p>
-          <h2>The moves you'll use<br>every single day.</h2>
+        <div class="head center" data-rise>
+          <h2>The moves you'll use every single day</h2>
         </div>
 
         <div class="cards">
           <article class="card wide">
             <div class="card-text">
               <p class="label">Shake a window</p>
-              <h3>Shake to focus.</h3>
+              <h3>Shake to focus</h3>
               <p>Grab a window and give it a little shake. Every other window gets out of the way. Shake again to bring them back.</p>
             </div>
             <div class="screen"><div class="pv" data-scene="shake" aria-hidden="true"></div></div>
@@ -94,7 +109,7 @@
           <article class="card">
             <div class="card-text">
               <p class="label">Hold a file</p>
-              <h3>Quick Look, no keys.</h3>
+              <h3>Quick Look, no keys</h3>
               <p>Hold a file on the desktop or in Finder to preview it right away.</p>
             </div>
             <div class="screen"><div class="pv" data-scene="ql" aria-hidden="true"></div></div>
@@ -103,7 +118,7 @@
           <article class="card">
             <div class="card-text">
               <p class="label">Right-click + scroll</p>
-              <h3>Flip through tabs.</h3>
+              <h3>Flip through tabs</h3>
               <p>Hold the right button and roll the wheel to move between tabs.</p>
             </div>
             <div class="screen"><div class="pv" data-scene="tabs" aria-hidden="true"></div></div>
@@ -112,7 +127,7 @@
           <article class="card">
             <div class="card-text">
               <p class="label">Control + scroll</p>
-              <h3>Zoom like on Windows.</h3>
+              <h3>Zoom like on Windows</h3>
               <p>Hold Control and roll the wheel to zoom in on anything.</p>
             </div>
             <div class="screen"><div class="pv" data-scene="zoom" aria-hidden="true"></div></div>
@@ -121,7 +136,7 @@
           <article class="card">
             <div class="card-text">
               <p class="label">Volume</p>
-              <h3>Scroll to turn it up.</h3>
+              <h3>Scroll to turn it up</h3>
               <p>Point at the menu bar and roll the wheel. No keys needed.</p>
             </div>
             <div class="screen"><div class="pv" data-scene="vol" aria-hidden="true"></div></div>
@@ -130,30 +145,28 @@
           <article class="card">
             <div class="card-text">
               <p class="label">Mouse buttons</p>
-              <h3>Side buttons that work.</h3>
+              <h3>Side buttons that work</h3>
               <p>Back and forward in every app, plus smooth scrolling for the wheel.</p>
             </div>
             <div class="screen"><div class="pv" data-scene="side" aria-hidden="true"></div></div>
           </article>
 
-          <article class="card">
+          <article class="card wide flip">
             <div class="card-text">
               <p class="label">Dock</p>
-              <h3>A smarter Dock.</h3>
+              <h3>A smarter Dock</h3>
               <p>Click an app's icon to hide it. Scroll on the Dock to switch desktops.</p>
             </div>
-            <div class="screen"><div class="pv" data-scene="dhide" aria-hidden="true"></div></div>
-          </article>
+            <div class="screen"><div class="pv" data-scene="dhide" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
     <!-- All 25 -->
-    <section class="section tint" id="all">
+    <section class="section" id="all">
       <div class="wrap">
-        <div class="head center">
-          <p class="kicker">All 25 gestures</p>
-          <h2>Each one has its own switch.</h2>
+        <div class="head center" data-rise>
+          <h2>Each one has its own switch</h2>
           <p>Keep the ones you love. Turn off the rest from the menu bar.</p>
         </div>
         <ul class="gallery" data-gallery></ul>
@@ -163,12 +176,29 @@
     <!-- Which mice work -->
     <section class="section" id="mice">
       <div class="wrap">
-        <div class="head center">
-          <p class="kicker">Which mice work?</p>
-          <h2>Any mouse. Really.</h2>
+        <div class="head center" data-rise>
+          <h2>Any mouse. Really</h2>
           <p>Wired, wireless or Bluetooth, from Logitech to the one in your drawer. More buttons unlock more gestures.</p>
         </div>
-        <ul class="mice"><li><svg class="mouse" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="16" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M16.2 26V22a15.8 15.8 0 0 1 15.8-15.8V26z" fill="#ddd0ff"/><path d="M47.8 26V22A15.8 15.8 0 0 0 32 6.2V26z" fill="#ddd0ff"/><path d="M16 26h32M32 6v20" stroke="currentColor" stroke-width="2.4"/><rect x="29" y="11" width="6" height="11" rx="3" fill="#fff" stroke="currentColor" stroke-width="2.2"/></svg><span class="mice-n">14 gestures</span><b>Any mouse</b><p>Edge swipes, link preview, window snapping, the menu bar and the Dock.</p></li><li><svg class="mouse" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="16" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M16 26h32M32 6v20" stroke="currentColor" stroke-width="2.4"/><rect x="29" y="11" width="6" height="11" rx="3" fill="var(--blue)" stroke="currentColor" stroke-width="2.2"/><path d="M53 13l3.5-3.5L60 13M53 20l3.5 3.5L60 20" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mice-n">+7 more</span><b>Scroll wheel</b><p>Smooth scrolling, zoom, switching tabs, volume and desktops.</p></li><li><svg class="mouse" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="16" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M16 26h32M32 6v20" stroke="currentColor" stroke-width="2.4"/><rect x="29" y="11" width="6" height="11" rx="3" fill="var(--blue)" stroke="currentColor" stroke-width="2.2"/><path d="M52 16.5h6M51 9.5l4.5-3M51 23.5l4.5 3M12 16.5H6M13 9.5 8.5 6.5M13 23.5l-4.5 3" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg><span class="mice-n">+3 more</span><b>Clickable wheel</b><p>Autoscroll, minimize a window, quit an app from the Dock.</p></li><li><svg class="mouse" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="16" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M16 26h32M32 6v20" stroke="currentColor" stroke-width="2.4"/><rect x="29" y="11" width="6" height="11" rx="3" fill="#fff" stroke="currentColor" stroke-width="2.2"/><rect x="11" y="29" width="7" height="8" rx="2.5" fill="var(--blue)"/><rect x="11" y="39" width="7" height="8" rx="2.5" fill="var(--blue)"/></svg><span class="mice-n">+1 more</span><b>Side buttons</b><p>Back and forward in every app, the way they should work.</p></li></ul>
+        <svg class="ms-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+          <linearGradient id="ms-metal" gradientUnits="userSpaceOnUse" x1="27" y1="0" x2="93" y2="0"><stop offset="0" stop-color="#6E6E77"/><stop offset=".16" stop-color="#DCDCE2"/><stop offset=".36" stop-color="#A3A3AC"/><stop offset=".68" stop-color="#5E5E67"/><stop offset=".92" stop-color="#34343A"/><stop offset="1" stop-color="#55555D"/></linearGradient>
+          <linearGradient id="ms-gold" gradientUnits="userSpaceOnUse" x1="27" y1="0" x2="93" y2="0"><stop offset="0" stop-color="#A87838"/><stop offset=".16" stop-color="#FFEFC9"/><stop offset=".38" stop-color="#E3B96F"/><stop offset=".7" stop-color="#B38441"/><stop offset=".93" stop-color="#6B481C"/><stop offset="1" stop-color="#94692F"/></linearGradient>
+          <linearGradient id="ms-shade" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="136"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+          <radialGradient id="ms-spec" gradientUnits="userSpaceOnUse" cx="44" cy="36" r="30"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ms-rim" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="136"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+          <linearGradient id="ms-wheel" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="64" y2="0"><stop offset="0" stop-color="#1B1B1F"/><stop offset=".35" stop-color="#9A9AA3"/><stop offset=".62" stop-color="#4A4A52"/><stop offset="1" stop-color="#111114"/></linearGradient>
+          <linearGradient id="ms-wheel-gold" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="64" y2="0"><stop offset="0" stop-color="#6E4B1E"/><stop offset=".35" stop-color="#FFEDC2"/><stop offset=".62" stop-color="#D6A55C"/><stop offset="1" stop-color="#7A5424"/></linearGradient>
+          <filter id="ms-soft" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="ms-glow" x="-200%" y="-100%" width="500%" height="300%"><feGaussianBlur stdDeviation="3.2"/></filter>
+          <filter id="ms-brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4 0.03" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.12"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+          <clipPath id="ms-clip"><path d="M60 14C84 14 92 34 92 58L93 96C93 122 80 136 60 136C40 136 27 122 27 96L28 58C28 34 36 14 60 14Z"/></clipPath>
+          <clipPath id="ms-wclip"><rect x="56" y="29.5" width="8" height="21" rx="4"/></clipPath>
+          <path id="ms-ribs-roll" d="M57 24h6M57 27h6M57 30h6M57 33h6M57 36h6M57 39h6M57 42h6M57 45h6M57 48h6M57 51h6M57 54h6M57 57h6M57 60h6M57 63h6" stroke="#000" stroke-opacity=".45" stroke-width=".7"/>
+          <g id="ms-base"><ellipse cx="63" cy="135" rx="35" ry="9" fill="#000" opacity=".75" filter="url(#ms-soft)"/><path d="M60 14C84 14 92 34 92 58L93 96C93 122 80 136 60 136C40 136 27 122 27 96L28 58C28 34 36 14 60 14Z" fill="url(#ms-metal)"/><path d="M60 14C84 14 92 34 92 58L93 96C93 122 80 136 60 136C40 136 27 122 27 96L28 58C28 34 36 14 60 14Z" fill="#fff" filter="url(#ms-brush)" opacity=".35"/></g>
+          <path id="ms-ribs" d="M57 33h6M57 36h6M57 39h6M57 42h6M57 45h6M57 48h6" stroke="#000" stroke-opacity=".45" stroke-width=".7"/>
+          <g id="ms-top" fill="none"><path d="M60 14C84 14 92 34 92 58L93 96C93 122 80 136 60 136C40 136 27 122 27 96L28 58C28 34 36 14 60 14Z" fill="url(#ms-shade)"/><path d="M60 14C84 14 92 34 92 58L93 96C93 122 80 136 60 136C40 136 27 122 27 96L28 58C28 34 36 14 60 14Z" fill="url(#ms-spec)"/><path d="M28.3 62Q60 70 91.7 62M60 14.5V66" stroke="#141417" stroke-width="1.3"/><path d="M28.6 63.3Q60 71.3 91.4 63.3M61 15.5V66" stroke="#fff" stroke-opacity=".3" stroke-width=".6"/><rect x="54" y="27" width="12" height="26" rx="6" fill="#0A0A0C"/><rect x="54" y="27" width="12" height="26" rx="6" stroke="#fff" stroke-opacity=".28" stroke-width=".6"/><rect x="56" y="29.5" width="8" height="21" rx="4" fill="url(#ms-wheel)"/><use href="#ms-ribs"/><rect x="23.5" y="70" width="7" height="13" rx="3.2" fill="url(#ms-metal)" stroke="#141417" stroke-width=".8"/><rect x="23.5" y="86" width="7" height="13" rx="3.2" fill="url(#ms-metal)" stroke="#141417" stroke-width=".8"/><path d="M60 14C84 14 92 34 92 58L93 96C93 122 80 136 60 136C40 136 27 122 27 96L28 58C28 34 36 14 60 14Z" stroke="url(#ms-rim)" stroke-width="1"/></g>
+        </defs></svg>
+        <ul class="mice"><li><svg class="mouse3d" viewBox="0 0 120 150" aria-hidden="true"><use href="#ms-base"/><g clip-path="url(#ms-clip)"><path class="ms-l" d="M59.3 10V66.1Q44.15 66 28.3 62L20 62V10Z" fill="url(#ms-gold)"/><path class="ms-r" d="M60.7 10V66.1Q75.85 66 91.7 62L100 62V10Z" fill="url(#ms-gold)"/></g><use href="#ms-top"/></svg><b>Any mouse</b><p>Edge swipes, link preview, window snapping, the menu bar and the Dock.</p></li><li><svg class="mouse3d" viewBox="0 0 120 150" aria-hidden="true"><use href="#ms-base"/><use href="#ms-top"/><rect x="55" y="28.5" width="10" height="23" rx="5" fill="#E6C07C" filter="url(#ms-glow)" opacity=".85"/><rect x="56" y="29.5" width="8" height="21" rx="4" fill="url(#ms-wheel-gold)"/><g clip-path="url(#ms-wclip)"><use class="ms-roll" href="#ms-ribs-roll"/></g><path class="ms-up" d="M101 33l5-5 5 5" stroke="#E6C07C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path class="ms-down" d="M101 47l5 5 5-5" stroke="#E6C07C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>Scroll wheel</b><p>Smooth scrolling, zoom, switching tabs, volume and desktops.</p></li><li><svg class="mouse3d" viewBox="0 0 120 150" aria-hidden="true"><use href="#ms-base"/><use href="#ms-top"/><rect class="ms-press" x="55" y="28.5" width="10" height="23" rx="5" fill="#E6C07C" filter="url(#ms-glow)" opacity=".85"/><rect x="56" y="29.5" width="8" height="21" rx="4" fill="url(#ms-wheel-gold)"/><use href="#ms-ribs"/><path class="ms-rays" d="M98 40h8M97 30l6-4M97 50l6 4M22 40h-8M23 30l-6-4M23 50l-6 4" stroke="#E6C07C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>Clickable wheel</b><p>Autoscroll, minimize a window, quit an app from the Dock.</p></li><li><svg class="mouse3d" viewBox="0 0 120 150" aria-hidden="true"><use href="#ms-base"/><use href="#ms-top"/><rect x="21.5" y="68" width="11" height="33" rx="5" fill="#E6C07C" filter="url(#ms-glow)" opacity=".6"/><rect class="ms-b1" x="23.5" y="70" width="7" height="13" rx="3.2" fill="url(#ms-gold)" stroke="#3A2710" stroke-width=".8"/><rect class="ms-b2" x="23.5" y="86" width="7" height="13" rx="3.2" fill="url(#ms-gold)" stroke="#3A2710" stroke-width=".8"/></svg><b>Side buttons</b><p>Back and forward in every app, the way they should work.</p></li></ul>
         <p class="mice-note">Using a trackpad too? Gesto leaves it exactly as it is.</p>
       </div>
     </section>
@@ -176,41 +206,35 @@
     <!-- Promises -->
     <section class="section promises-wrap">
       <div class="wrap promises">
-        <div><span class="pi"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Private</b><span>No account, no tracking. Nothing leaves your Mac.</span></div>
-        <div><span class="pi"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Light</b><span>Lives quietly in your menu bar and starts with your Mac.</span></div>
-        <div><span class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Stays out of the way</b><span>Clicks stay clicks. Gestures only start at the edge or when you hold.</span></div>
+        <div><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Private</b><span>No account, no tracking. Nothing leaves your Mac.</span></div>
+        <div><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Light</b><span>Lives quietly in your menu bar and starts with your Mac.</span></div>
+        <div><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Stays out of the way</b><span>Clicks stay clicks. Gestures only start at the edge or when you hold.</span></div>
       </div>
     </section>
 
     <!-- Pricing -->
     <section class="section" id="buy">
       <div class="wrap">
-        <div class="buy">
-          <svg class="buy-trail" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 330 C 120 200, 220 380, 340 220 S 520 80, 620 140" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
-          <img src="icon.png" alt="" width="92" height="92">
-          <h2>Pay once.<br>Keep every gesture.</h2>
+        <div class="buy" data-rise>
+          <span class="icon-tilt" data-tilt><img src="icon.svg" alt="" width="92" height="92"></span>
+          <h2>Pay once<br>Keep every gesture</h2>
           <div class="price"><span class="cur">$</span><span data-price-whole>6</span><span class="cents" data-price-cents>.99</span></div>
           <p class="once">One time · No subscription</p>
-          <a class="btn btn-white btn-big" href="#buy" data-buy>Buy Gesto</a>
-          <p class="buy-note" data-buy-note>All 25 gestures · macOS 26 or later · Apple silicon</p>
+          <a class="lm lm-big" href="#buy" data-buy data-lm><span class="well"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M13.5 9.5 15 11"/></svg></span>Buy Gesto</a>
+          <p class="buy-note" data-buy-note role="status"></p>
         </div>
-        <ol class="steps">
-          <li><span>1</span><b>Download</b><p>Get Gesto for free and drag it to Applications.</p><a href="Gesto.dmg" data-download download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Gesto</a></li>
-          <li><span>2</span><b>Buy a license</b><p>Pay once. Your license key arrives by email in seconds.</p></li>
-          <li><span>3</span><b>Paste your key</b><p>Open Gesto, paste the key, and every gesture turns on.</p></li>
-        </ol>
       </div>
     </section>
 
     <!-- FAQ -->
     <section class="section faq-wrap" id="faq">
       <div class="wrap narrow">
-        <div class="head center"><h2>Questions</h2></div>
+        <div class="head center" data-rise><h2>Questions</h2></div>
         <div class="faq">
           <details><summary>Why does Gesto need Accessibility access?</summary><p>To see where your mouse is and what's under it, for example whether you're holding a link. It all happens on your Mac and nothing is recorded or sent.</p></details>
           <details><summary>Will my normal clicks still work?</summary><p>Yes. Gestures only start at the very edge of the screen, or when you hold. A quick click is still a click, and a drag is still a drag.</p></details>
           <details><summary>Does it change my trackpad?</summary><p>No. Smooth and reverse scrolling only apply to the mouse wheel. Your trackpad works exactly as before.</p></details>
-          <details><summary>Which mice work?</summary><p>Any mouse. Side buttons work if yours has them, and middle-click gestures need a wheel you can click.</p></details>
+          <details><summary>Will my mouse work?</summary><p>Yes, any mouse works. Side buttons work if yours has them, and middle-click gestures need a wheel you can click.</p></details>
           <details><summary>How do I activate Gesto?</summary><p>Open Gesto after you buy. Paste the license key from your purchase email into the window that appears, or choose Enter License from the Gesto menu bar icon. Gestures turn on right away.</p></details>
           <details><summary>Can I use my license on a new Mac?</summary><p>Yes. On the old Mac, choose Deactivate License on This Mac from the Gesto menu, then enter the same key on the new one.</p></details>
           <details><summary>Can I turn gestures off?</summary><p>Every gesture has its own switch in the menu bar, and Pause All turns everything off at once.</p></details>
@@ -222,9 +246,15 @@
   </main>
 
   <footer class="footer">
+    <div class="wrap foot-cta" data-rise>
+      <h2>Your mouse is ready</h2>
+      <a class="lm" href="Gesto.dmg" data-download download data-lm><span class="well"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>Download for Mac</a>
+    </div>
+    <div class="field" data-field aria-hidden="true">
+      <span class="field-word">Gesto</span>
+      <canvas></canvas>
+    </div>
     <div class="wrap foot">
-      <a class="brand" href="#"><img class="logo" src="logo.svg" alt="Gesto" width="82" height="18"></a>
-      <nav aria-label="Footer"><a href="#features">Features</a><a href="#all">All gestures</a><a href="#buy">Pricing</a><a href="#faq">FAQ</a></nav>
       <span class="copy">© <span data-year>2026</span> Gesto</span>
     </div>
   </footer>

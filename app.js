@@ -19,14 +19,43 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
 
-/* A small landscape in SVG, for the pretend web page. */
+/* Two small landscapes in SVG, for the pretend web page: a lake before sunrise and a ridge at dusk. Both are dark and low in colour so they sit on the night page. */
 let artId = 0;
-function art(p) {
-  const id = "a" + ++artId;
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/><circle cx="${p[5]}" cy="105" r="34" fill="${p[2]}" opacity=".9"/><path d="M0 200 C 70 150 130 170 200 150 S 330 120 400 160 V300 H0Z" fill="${p[3]}" opacity=".75"/><path d="M0 240 C 90 200 170 230 250 205 S 360 190 400 215 V300 H0Z" fill="${p[4]}"/></svg>`;
+const n1 = (n) => +n.toFixed(1);
+const pine = (x, y, h, c) => [0, 1, 2].map((i) => { const w = h * (.15 + i * .07); return `<path d="M${x} ${n1(y - h + i * h * .26)}l${n1(-w)} ${n1(h * .42)}h${n1(2 * w)}z" fill="${c}"/>`; }).join("") + `<rect x="${n1(x - h * .03)}" y="${n1(y - h * .08)}" width="${n1(h * .06)}" height="${n1(h * .08)}" fill="${c}"/>`;
+const glow = (id, x, y, r, c) => `<radialGradient id="${id}g"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+const SCENES = {
+  lake(id) {
+    const far = `<path d="M0 160C40 140 70 128 110 140S170 165 215 150 300 112 340 128 385 150 400 146V172H0Z" fill="#59616c"/>`;
+    const near = `<path d="M0 172V150C28 140 62 138 96 150S150 170 188 172Z" fill="#353b45"/><path d="M232 172C268 162 300 138 344 142S388 158 400 156V172Z" fill="#2c323b"/>`;
+    const streaks = [[178, 54, .85], [186, 36, .7], [194, 48, .6], [203, 28, .5], [212, 40, .4], [222, 22, .3], [232, 30, .22]].map(([y, w, o]) => `<rect x="${206 - w / 2}" y="${y}" width="${w}" height="3" rx="1.5" fill="#f3e6cc" opacity="${o}"/>`).join("");
+    return `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15181d"/><stop offset=".55" stop-color="#3a414b"/><stop offset="1" stop-color="#8d8a82"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f7d77"/><stop offset=".35" stop-color="#434a55"/><stop offset="1" stop-color="#12151a"/></linearGradient>${glow(id, 206, 140, 90, "#e9dcc0")}</defs>
+<rect width="400" height="172" fill="url(#${id}s)"/><circle cx="206" cy="140" r="90" fill="url(#${id}g)"/><circle cx="206" cy="140" r="24" fill="#f6ecd6"/>
+<path d="M286 86q6-6 11 0q5-6 11 0M312 100q4-4 8 0q4-4 8 0" fill="none" stroke="#c9ccd2" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+${far}${near}<rect y="172" width="400" height="128" fill="url(#${id}w)"/><g transform="translate(0 344) scale(1 -1)" opacity=".3">${far}${near}</g>${streaks}
+<path d="M40 200h38M300 214h46M92 232h30M250 190h24" stroke="#fff" stroke-opacity=".16" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M0 232C36 224 84 228 120 244S166 276 176 300H0Z" fill="#0b0d10"/><path d="M400 252C372 250 344 262 330 300H400Z" fill="#0b0d10"/>${pine(28, 240, 74, "#0b0d10")}${pine(58, 244, 96, "#0b0d10")}${pine(92, 246, 62, "#0b0d10")}${pine(368, 262, 72, "#0b0d10")}${pine(390, 258, 50, "#0b0d10")}`;
+  },
+  ridge(id) {
+    return `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13181a"/><stop offset=".5" stop-color="#2f3c3a"/><stop offset=".8" stop-color="#7c8a7c"/></linearGradient>${glow(id, 118, 98, 80, "#d9e2cf")}</defs>
+<rect width="400" height="300" fill="url(#${id}s)"/><circle cx="118" cy="98" r="80" fill="url(#${id}g)"/><circle cx="118" cy="98" r="22" fill="#eef1e4"/>
+<g fill="#fff" opacity=".14"><rect x="238" y="96" width="64" height="14" rx="7"/><circle cx="258" cy="96" r="11"/><circle cx="278" cy="92" r="14"/><rect x="24" y="72" width="40" height="10" rx="5"/><circle cx="38" cy="72" r="8"/><circle cx="50" cy="70" r="9"/></g>
+<path d="M326 74q5-5 9 0q4-5 9 0M350 88q3-3 6 0q3-3 6 0" fill="none" stroke="#cfd6cf" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M0 170C50 140 100 150 150 138S250 120 300 140 370 150 400 132V300H0Z" fill="#4e6158"/>
+<path d="M0 192C60 168 110 186 170 172S270 150 320 168 380 180 400 170V300H0Z" fill="#3c4d45"/>
+${pine(150, 208, 40, "#1c2a23")}${pine(168, 207, 52, "#1c2a23")}${pine(188, 206, 36, "#1c2a23")}${pine(300, 201, 44, "#1c2a23")}${pine(318, 203, 56, "#1c2a23")}${pine(338, 204, 38, "#1c2a23")}${pine(356, 206, 46, "#1c2a23")}
+<path d="M0 214C70 196 120 214 190 202S290 186 340 200 385 208 400 202V300H0Z" fill="#2a3830"/>
+<path d="M0 246C60 226 130 244 200 232S310 208 400 228V300H0Z" fill="#18231d"/>
+<path d="M214 300C200 276 262 266 244 250S236 236 262 228" fill="none" stroke="#b9bfae" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M272 214h16M272 218h16M274 218v5M286 218v5" fill="none" stroke="#c4cabb" stroke-width="2" stroke-linecap="round"/>
+${pine(40, 250, 80, "#0c120f")}${pine(72, 254, 58, "#0c120f")}${pine(362, 238, 70, "#0c120f")}${pine(386, 240, 48, "#0c120f")}`;
+  },
+};
+function art(kind) {
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENES[kind]("a" + ++artId)}</svg>`;
 }
-const LAKE = ["#ffb38a", "#ffe6c7", "#fff1d6", "#6e86d6", "#34479e", 200];
-const RIDGE = ["#bfe6c9", "#f3f7e9", "#fff3c4", "#5aa86b", "#2f7a47", 120];
+const LAKE = "lake";
+const RIDGE = "ridge";
 
 /* ======================= The demo scene ======================= */
 const SCENE_HTML = () => `
@@ -238,7 +267,7 @@ function setupCards() {
 }
 
 /* ======================= All 25 ======================= */
-/* All 25 gestures: a small drawing for each. Hover a card and its arrow draws itself. */
+/* All 25 gestures: a small drawing for each. Point at a card and its arrow plays again. */
 const GESTURES = [
   ["side", "Side buttons", "Back and forward"], ["smooth", "Smooth scrolling", "Like a trackpad"], ["reverse", "Reverse scroll", "Mouse only"],
   ["zoom", "Control + scroll", "Zoom in and out"], ["tabs", "Right-click + scroll", "Switch tabs"],
@@ -261,7 +290,8 @@ const W = (x, y, w, h, o = {}) => `<g${o.cls ? ` class="${o.cls}"` : ""}${o.op ?
   (o.blank ? "" : `<rect x="${x + 6}" y="${y + 13}" width="${w * 0.55}" height="3" rx="1.5" fill="#e3dafc"/>` + (h > 26 ? `<rect x="${x + 6}" y="${y + 19}" width="${w * 0.75}" height="2.5" rx="1.25" fill="#efeafc"/><rect x="${x + 6}" y="${y + 24}" width="${w * 0.45}" height="2.5" rx="1.25" fill="#efeafc"/>` : "")) +
   (o.inner || "") + `</g>`;
 const CUR = (x, y) => `<path class="cur" transform="translate(${x} ${y})" d="M0 0v11.5l3-2.6 2.2 4.6 2-0.9-2.2-4.5h4.1z" fill="#14121c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/>`;
-const AR = (d) => `<path class="ar" d="${d}" pathLength="1" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hd)"/>`;
+const AR = (d) => `<path class="ar" d="${d}" pathLength="1" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+  `<path class="ah" style="offset-path:path('${d}')" d="M-3.1-3.1L0 0l-3.1 3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 const MOUSE = (x, y, hl, s = 1) => {
   const b = `<rect x="0" y="0" width="22" height="34" rx="11" fill="#fff" stroke="#c9bcf2" stroke-width="1.4"/><path d="M11 0.5v13M0.6 13.5h20.8" stroke="#e1d9fa" stroke-width="1.2"/>`;
   const h = { left: `<path d="M11 0.7A10.3 10.3 0 0 0 0.7 11v2.5H11z" fill="${VL}"/>`, right: `<path d="M11 0.7A10.3 10.3 0 0 1 21.3 11v2.5H11z" fill="${VL}"/>`,
@@ -274,7 +304,7 @@ const KEY = (x, y, t) => `<rect x="${x}" y="${y}" width="16" height="14" rx="3.5
 
 const ART = {
   side: MOUSE(22, 46, "side", 1.15) + W(62, 26, 82, 56) + AR("M128 62H84"),
-  smooth: W(22, 22, 92, 66) + AR("M132 28c10 10-8 20 0 30s-8 18 0 26"),
+  smooth: W(22, 22, 92, 66) + AR("M132 28c9 9-8 18 0 28s0 16 0 28"),
   reverse: MOUSE(69, 30, "mid", 1.1) + AR("M40 74V34") + AR("M122 34V74"),
   zoom: KEY(16, 70, "⌃") + W(40, 22, 104, 66, { blank: true, inner: `<circle class="pulse" cx="90" cy="54" r="15" fill="${FILL}" stroke="${V}" stroke-width="2.2"/><path d="M101 65l9 9" stroke="${V}" stroke-width="3" stroke-linecap="round"/><path d="M84 54h12M90 48v12" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/>` }),
   tabs: W(14, 24, 106, 64, { inner: `<rect x="20" y="40" width="26" height="8" rx="2.5" fill="${FILL}" stroke="${LN}"/><rect x="50" y="40" width="26" height="8" rx="2.5" fill="${V}"/><rect x="80" y="40" width="26" height="8" rx="2.5" fill="${FILL}" stroke="${LN}"/>` }) + AR("M44 68H92") + MOUSE(128, 46, "right"),
@@ -289,7 +319,7 @@ const ART = {
   nc: MB + AR("M30 15V26") + `<g class="pop"><rect x="14" y="30" width="76" height="20" rx="7" fill="#fff" stroke="${V}"/><rect x="19" y="35" width="10" height="10" rx="3" fill="${V}"/><rect x="33" y="36" width="34" height="3" rx="1.5" fill="#d3c8f4"/><rect x="33" y="42" width="48" height="2.5" rx="1.2" fill="#ece6fb"/><rect x="14" y="54" width="76" height="20" rx="7" fill="#fff" stroke="${LN}"/><rect x="19" y="59" width="10" height="10" rx="3" fill="#ff9f43"/><rect x="33" y="60" width="30" height="3" rx="1.5" fill="#d3c8f4"/></g>` + W(98, 34, 48, 50, { op: 0.6 }),
   home: W(-20, 22, 46, 44, { op: 0.8 }) + W(134, 30, 46, 44, { op: 0.8 }) + `<g><rect x="58" y="32" width="14" height="11" rx="2.5" fill="#4dabf7"/><rect x="86" y="32" width="14" height="11" rx="2.5" fill="#ff9f43"/><rect x="72" y="50" width="14" height="11" rx="2.5" fill="${V}"/></g>` + `<rect x="8" y="91" width="144" height="5" fill="${V}" opacity=".3"/>` + AR("M80 92V68"),
   vol: MB + `<path d="M64 46h7l9-7v26l-9-7h-7z" fill="${V}"/><path class="wave1" d="M86 45a10 10 0 0 1 0 14" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/><path class="wave2" d="M91 40a17 17 0 0 1 0 24" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/><rect x="52" y="74" width="56" height="5" rx="2.5" fill="${VL}"/><rect class="vbar" x="52" y="74" width="38" height="5" rx="2.5" fill="${V}"/>` + CUR(118, 10),
-  shake: W(14, 26, 44, 34, { op: 0.35, dash: true }) + W(108, 52, 42, 34, { op: 0.35, dash: true }) + `<g class="shake">` + W(54, 30, 56, 46) + `</g><path d="M44 50l-6 4 6 4M120 50l6 4-6 4" fill="none" stroke="${V}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  shake: W(14, 26, 44, 34, { op: 0.35, dash: true }) + W(108, 52, 42, 34, { op: 0.35, dash: true }) + `<g class="shake">` + W(54, 30, 56, 46) + `</g><path d="M42.5 49.5L38 54l4.5 4.5M121.5 49.5L126 54l-4.5 4.5" fill="none" stroke="${V}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
   half: ZONE(12, 12, 66, 80) + W(66, 34, 64, 44) + AR("M68 56H36") + CUR(94, 36),
   full: ZONE(12, 12, 136, 80) + W(48, 44, 64, 40) + AR("M80 44V22") + CUR(76, 46),
   quarter: ZONE(12, 12, 66, 38) + W(70, 46, 64, 40) + AR("M72 48L40 28") + CUR(96, 48),
@@ -304,11 +334,14 @@ function setupGallery() {
   const grid = $("[data-gallery]");
   if (!grid) return;
   grid.innerHTML = GESTURES.map(([id, g, r], i) => `<li class="gc" style="--i:${i}">
-    <svg viewBox="0 0 160 104" aria-hidden="true"><defs><marker id="hd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1l6 4-6 4" fill="none" stroke="${V}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="sc${i}"><rect x="8" y="8" width="144" height="88" rx="9"/></clipPath></defs>
+    <svg viewBox="0 0 160 104" aria-hidden="true"><defs><clipPath id="sc${i}"><rect x="8" y="8" width="144" height="88" rx="9"/></clipPath></defs>
       <rect x="8" y="8" width="144" height="88" rx="9" fill="#fff"/><g clip-path="url(#sc${i})">${ART[id]}</g><rect x="8.5" y="8.5" width="143" height="87" rx="8.5" fill="none" stroke="#e4dcf8"/></svg>
     <b>${g}</b><span>${r}</span></li>`).join("");
   const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); grid.classList.add("shown"); } }, { rootMargin: "0px 0px -20% 0px" });
   io.observe(grid);
+  /* a class, not :hover, so an arrow that has set off always finishes, even when the pointer has already left */
+  grid.addEventListener("pointerover", (e) => { const c = e.target.closest(".gc"); if (c && $(".ah", c) && e.pointerType === "mouse" && !c.contains(e.relatedTarget)) c.classList.add("play"); });
+  grid.addEventListener("animationend", (e) => { if (e.animationName === "relead") e.target.closest(".gc").classList.remove("play"); });
 }
 
 /* ======================= The page itself can be swiped back ======================= */
