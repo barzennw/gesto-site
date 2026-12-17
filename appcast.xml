@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Gesto</title>
+    <item>
+      <title>Gesto 1.0.0</title>
+      <pubDate>Thu, 17 Dec 2026 13:09:26 +0000</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>First release</p>]]></description>
+      <enclosure url="https://raw.githubusercontent.com/barzennw/gesto-site/main/releases/Gesto-1.0.0.dmg" type="application/octet-stream" sparkle:edSignature="+eRxyVm1NN7FlZ/q3TxuOh9WODDgIS6JssKf1xmu5PeqnBk7dRKi7/30gxKHcJtiFYtqmyaG6CTqMtMojrI1AQ==" length="3176741" />
+    </item>
+  </channel>
+</rss>
