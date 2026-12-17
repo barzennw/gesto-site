@@ -3,13 +3,13 @@
   <channel>
     <title>Gesto</title>
     <item>
-      <title>Gesto 1.0.2</title>
-      <pubDate>Thu, 17 Dec 2026 15:28:43 +0000</pubDate>
-      <sparkle:version>3</sparkle:version>
-      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+      <title>Gesto 1.0.3</title>
+      <pubDate>Thu, 17 Dec 2026 17:46:32 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>Installing is one double-click: Gesto moves itself to Applications and opens.</p>]]></description>
-      <enclosure url="https://raw.githubusercontent.com/barzennw/gesto-site/main/releases/Gesto-1.0.2.dmg" type="application/octet-stream" sparkle:edSignature="SCIjNQDmI3yz9qT2MSWzewa9LpUc1WyxIFeXIaURKxVd5KUszRkG82l4qqmbItohuxqs/ma948wrBaHJKqBlDA==" length="2120868" />
+      <description><![CDATA[<p>Email Support in the menu: support@trygesto.com.</p>]]></description>
+      <enclosure url="https://raw.githubusercontent.com/barzennw/gesto-site/main/releases/Gesto-1.0.3.dmg" type="application/octet-stream" sparkle:edSignature="yG1SmlxQuRQtjxpjEe2OxYfPYDrV8QIufaRqQ27OV4e+zKTHFyhd0W0yBa4YS4zRoBuiAGIRXFNHS/uLdxw/Aw==" length="2121047" />
     </item>
   </channel>
 </rss>

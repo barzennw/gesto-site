@@ -10,7 +10,7 @@ const CONFIG = {
   checkoutUrl: "https://www.kelviq.com/buy/75a55287-871c-40ce-9516-1014d026a41b/?enabled=gesto&plan_identifier=gesto&charge_period=ONE_TIME",
   // The Mac download. build.sh copies the newest dist/Gesto.dmg next to index.html.
   downloadUrl: "Gesto.dmg",
-  supportEmail: "",
+  supportEmail: "support@trygesto.com",
 };
 // ---------------------------------------------------------------------------
 
@@ -422,7 +422,7 @@ function setupBasics() {
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   setupCheckout();
   $$("[data-download]").forEach((a) => (a.href = CONFIG.downloadUrl));
-  if (CONFIG.supportEmail) { $("[data-contact]").hidden = false; $("[data-contact-link]").href = "mailto:" + CONFIG.supportEmail; }
+  if (CONFIG.supportEmail) { $$("[data-contact]").forEach((el) => (el.hidden = false)); $$("[data-contact-link]").forEach((a) => (a.href = "mailto:" + CONFIG.supportEmail)); }
   // The app's "Buy Gesto…" opens install.html?buy: open checkout right away.
   if (new URLSearchParams(location.search).has("buy")) setTimeout(() => $("[data-buy]").click(), 600);
   const nav = $(".nav");
