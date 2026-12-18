@@ -16,6 +16,8 @@ const CONFIG = {
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+// Google Analytics events (the tag is in each page's <head>). Does nothing if it is blocked.
+const track = (name, params = {}) => { if (typeof window.gtag === "function") gtag("event", name, params); };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
 
@@ -394,6 +396,7 @@ function setupCheckout() {
   const toPricing = () => box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
   $$("[data-buy]").forEach((btn) => btn.addEventListener("click", (e) => {
     e.preventDefault();
+    track("begin_checkout", { currency: "USD", value: 6.99, items: [{ item_id: "gesto", item_name: "Gesto", price: 6.99, quantity: 1 }] });
     if (!CONFIG.checkoutUrl) { toPricing(); say("Checkout opens at launch. Check back soon."); return; }
     // No script (blocked or offline)? Fall back to Kelviq's hosted checkout page.
     if (!window.Kelviq) { location.href = CONFIG.checkoutUrl; return; }
@@ -403,6 +406,7 @@ function setupCheckout() {
       size: "md",
       title: "Buy Gesto",
       onSuccess: (order) => {
+        track("purchase", { currency: "USD", value: 6.99, transaction_id: (order && (order.id || order.order_id)) || "kelviq-" + Date.now(), items: [{ item_id: "gesto", item_name: "Gesto", price: 6.99, quantity: 1 }] });
         toPricing();
         say(`Thank you${order && order.email ? ", " + order.email : ""}! Your license key is on its way to your email. Paste it into Gesto to turn every gesture on.`);
         box.classList.add("paid");
@@ -421,7 +425,7 @@ function setupBasics() {
   $$("[data-price-cents]").forEach((el) => (el.textContent = "." + cents));
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   setupCheckout();
-  $$("[data-download]").forEach((a) => (a.href = CONFIG.downloadUrl));
+  $$("[data-download]").forEach((a) => { a.href = CONFIG.downloadUrl; a.addEventListener("click", () => track("download_gesto", { page: location.pathname })); });
   if (CONFIG.supportEmail) { $$("[data-contact]").forEach((el) => (el.hidden = false)); $$("[data-contact-link]").forEach((a) => (a.href = "mailto:" + CONFIG.supportEmail)); }
   // The app's "Buy Gesto…" opens install.html?buy: open checkout right away.
   if (new URLSearchParams(location.search).has("buy")) setTimeout(() => $("[data-buy]").click(), 600);
