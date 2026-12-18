@@ -24,7 +24,7 @@
   <script>document.documentElement.classList.add("js");if(new URLSearchParams(location.search).has("still"))document.documentElement.classList.add("still")</script>
   <link rel="stylesheet" href="styles.css?v=4">
   <script defer src="hero.js"></script>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="app.js?v=6"></script>
   <script defer src="night.js?v=3"></script>
   <script defer src="butterfly.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@kelviq/js-checkout@1/dist/kelviq.js"></script>
@@ -40,13 +40,13 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#" aria-label="Gesto, back to top"><img class="logo" src="logo.svg" alt="Gesto" width="80" height="24"></a>
+      <a class="brand" href="/" aria-label="Gesto, back to top"><img class="logo" src="logo.svg" alt="Gesto" width="80" height="24"></a>
       <nav class="nav-links" id="site-nav" aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#all">All gestures</a>
-        <a href="#buy">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="install.html">Install</a>
+        <a href="/features">Features</a>
+        <a href="/gestures">All gestures</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+        <a href="/install">Install</a>
       </nav>
       <button class="snd" type="button" data-sound aria-pressed="false" aria-label="Ambient sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-3.7v12.4L7 14.5H4z"/><path class="w" d="M15.2 9.3a4 4 0 0 1 0 5.4M17.9 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="x" d="m15.6 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button>
       <a class="btn btn-sm" href="Gesto.dmg" data-download download><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download</a>
@@ -62,7 +62,7 @@
         <p class="lede">Gesto adds 25 gestures from iPhone and Windows to any mouse. Swipe back, snap windows, peek at links, and more.</p>
         <div class="cta">
           <a class="lm" href="Gesto.dmg" data-download download data-lm><span class="well"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>Download for Mac</a>
-          <a class="ghost" href="#buy" data-buy>Buy for <b data-price>$6.99</b></a>
+          <a class="ghost" href="/pricing" data-buy>Buy for <b data-price>$6.99</b></a>
         </div>
       </div>
     </section>
@@ -225,7 +225,7 @@
           <h2>Pay once<br>Keep every gesture</h2>
           <div class="price"><span class="cur">$</span><span data-price-whole>6</span><span class="cents" data-price-cents>.99</span></div>
           <p class="once">One time · No subscription</p>
-          <a class="lm lm-big" href="#buy" data-buy data-lm><span class="well"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M13.5 9.5 15 11"/></svg></span>Buy Gesto</a>
+          <a class="lm lm-big" href="/pricing" data-buy data-lm><span class="well"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M13.5 9.5 15 11"/></svg></span>Buy Gesto</a>
           <p class="buy-note" data-buy-note role="status"></p>
         </div>
       </div>

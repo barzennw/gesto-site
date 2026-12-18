@@ -417,6 +417,54 @@ function setupCheckout() {
   }));
 }
 
+/* ======================= Clean URLs ======================= */
+// Sections live at /features, /gestures, /pricing and /faq instead of #names.
+// A visit straight to /pricing lands on a tiny page in pricing/ that sends it to /?to=pricing;
+// the home page then puts /pricing back in the address bar and scrolls there.
+const ROUTES = { features: "#features", gestures: "#all", pricing: "#buy", faq: "#faq" };
+const routeOf = (path) => path.replace(/^\/+|\/+$/g, "");
+function setupRoutes(home) {
+  const smooth = () => (reduceMotion ? "auto" : "smooth");
+  const go = (name, anim) => {
+    const el = ROUTES[name] && $(ROUTES[name]);
+    if (el) el.scrollIntoView({ behavior: anim ? smooth() : "auto" });
+    else scrollTo({ top: 0, behavior: anim ? smooth() : "auto" });
+  };
+  if (home) {
+    const q = new URLSearchParams(location.search), hash = "#" + location.hash.slice(1);
+    let name = q.get("to") || Object.keys(ROUTES).find((k) => ROUTES[k] === hash) || routeOf(location.pathname);
+    if (!ROUTES[name]) name = "";
+    q.delete("to");
+    const rest = q.toString();
+    history.replaceState(null, "", "/" + name + (rest ? "?" + rest : ""));
+    if (name) { history.scrollRestoration = "manual"; requestAnimationFrame(() => go(name, false)); }
+    addEventListener("popstate", () => go(routeOf(location.pathname), true));
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    const raw = a.getAttribute("href");
+    // In-page jumps (Skip to content, the key box): scroll without putting # in the address bar.
+    if (raw.startsWith("#")) {
+      const el = raw.length > 1 && $(raw);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: smooth() });
+      if (a.classList.contains("skip")) { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
+      return;
+    }
+    const url = new URL(a.href);
+    if (url.origin !== location.origin) return;
+    const name = routeOf(url.pathname);
+    if (name !== "" && !ROUTES[name]) return; // other pages, the download
+    e.preventDefault();
+    if (home) {
+      if (routeOf(location.pathname) !== name || location.search) history.pushState(null, "", "/" + name);
+      go(name, true);
+    } else location.href = name ? "/?to=" + name : "/";
+  });
+}
+
 /* ======================= Basics ======================= */
 function setupBasics() {
   const [whole, cents = "00"] = CONFIG.price.replace(/[^0-9.]/g, "").split(".");
@@ -444,8 +492,10 @@ function setupBasics() {
 }
 
 if (document.body.classList.contains("install")) {
+  setupRoutes(false);
   setupBasics();          // the install page: prices, download link, checkout
 } else {
+  setupRoutes(true);
   setupGallery();
   setupBasics();
   setupHero();
