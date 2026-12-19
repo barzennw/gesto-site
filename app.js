@@ -394,8 +394,29 @@ function setupCheckout() {
   const note = $("[data-buy-note]"), noteText = note.textContent;
   const say = (msg) => { note.textContent = msg; note.hidden = !msg; };
   const toPricing = () => box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  // Kelviq's checkout downloads ~0.5 MB of its own files the first time (about 5 s).
+  // Once the page is idle, load Kelviq's checkout app in a hidden frame so those files are
+  // cached when Buy is clicked. The frame points at a dummy checkout address, so it creates
+  // no checkout session in Kelviq; it's removed as soon as it has loaded.
+  let warm = null;
+  const unwarm = () => { if (warm) { warm.remove(); warm = null; } };
+  const warmUp = () => {
+    if (!CONFIG.checkoutUrl || navigator.connection?.saveData) return;
+    warm = document.createElement("iframe");
+    warm.src = "https://www.kelviq.com/checkout/warmup/";
+    warm.title = "";
+    warm.tabIndex = -1;
+    warm.setAttribute("aria-hidden", "true");
+    warm.style.cssText = "position:absolute;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none";
+    warm.addEventListener("load", () => setTimeout(unwarm, 4000));
+    document.body.appendChild(warm);
+  };
+  const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(warmUp, { timeout: 4000 }) : setTimeout(warmUp, 1500));
+  if (document.readyState === "complete") setTimeout(whenIdle, 800);
+  else addEventListener("load", () => setTimeout(whenIdle, 800), { once: true });
   $$("[data-buy]").forEach((btn) => btn.addEventListener("click", (e) => {
     e.preventDefault();
+    unwarm();
     track("begin_checkout", { currency: "USD", value: 6.99, items: [{ item_id: "gesto", item_name: "Gesto", price: 6.99, quantity: 1 }] });
     if (!CONFIG.checkoutUrl) { toPricing(); say("Checkout opens at launch. Check back soon."); return; }
     // No script (blocked or offline)? Fall back to Kelviq's hosted checkout page.
